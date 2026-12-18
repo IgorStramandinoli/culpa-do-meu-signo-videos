@@ -4,6 +4,6 @@ VOICE_FILE = '/home/claude/voice_in/lv_c01.mp3'
 SPEED = 1.15
 MUSIC = 'bright'
 COVER_T = 2.7
-_T = open('/home/claude/voice_in/c01.txt').read().strip().split('\n')
+_T = ['Três signos que somem no meio da conversa.', 'E não é falta de interesse.', 'Primeiro: Gêmeos.', 'Abriu outras cinco conversas e esqueceu da sua.', 'Segundo: Sagitário.', 'Viu uma passagem barata e já está fazendo a mala.', 'Manda para aquele amigo que te deixou no vácuo hoje.', 'Terceiro: Aquário.', 'Respondeu na cabeça dele, mas nunca apertou enviar.', 'Qual desses já te deixou no vácuo?', 'Comenta o signo aí embaixo.', 'Curta e siga o Culpa do Meu Signo: toda semana tem mais.']
 SCENES = [[(x, 0)] for x in _T]
 CAPA = 'c01_somem_conversa'

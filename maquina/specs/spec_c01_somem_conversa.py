@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c01_somem_conversa.html'
+OUT = '/home/claude/final_cms/c01_somem_conversa_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c01.mp3'
+SPEED = 1.15
+MUSIC = 'bright'
+COVER_T = 2.7
+_T = open('/home/claude/voice_in/c01.txt').read().strip().split('\n')
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c01_somem_conversa'

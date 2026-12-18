@@ -28,7 +28,7 @@ function cena(cap,o={}){return {caps:[cap],inDir:o.dir||'R',hold:o.hold,
 // cena do signo da vez: medalha grande + número ("Primeiro:") + Lua reagindo
 const signoCena=(cap,id,num,o={})=>cena(cap,Object.assign({dir:o.dir||'Z',bg:o.bg||BG.palco,
   it:[{i:0,x:540,y:400,raw:TXO(0,0,num,110,K.CREAM,K.INK,16)},{i:Math.max(1,o.iSig??1),x:540,y:780,sig:id,r:240,label:false,spin:-14}],
-  fx:(t,w)=>(t>=w(o.iSig??1)?burst(540,780,272,18,t,K.GOLD,40)+sparkle(250,640,1.3,t)+sparkle(840,1000,1.1,t,2,K.PINK):'')+(o.lua?PG(t,.05,o.lua[0],o.lua[1],lua({t,face:o.luaFace||'smirk',s:o.lua[2]||.7})):''),
+  fx:(t,w)=>(t>=w(o.iSig??1)?burst(540,780,272,18,t,K.GOLD,40)+sparkle(250,640,1.3,t)+sparkle(840,1000,1.1,t,2,K.PINK):'')+(o.lua?PG(t,.05,o.lua[0],o.lua[1],mascote(o.masc||'gato',{t,face:o.luaFace,s:(o.lua[2]||.7)/.7})):''),
   cam:c=>[[0,540,900,1.0],[c.w(0,o.iSig??1),540,840,1.06,.25]]},o.extra||{}));
 // pedido de envio no meio do vídeo
 const envieCena=(cap,quem,iQuem,o={})=>cena(cap,{dir:'L',bg:o.bg||BG.ceu,who:(t,w)=>gente(300,FY,1,{t,pose:'wave',face:'smile',look:o.look||'a'}),

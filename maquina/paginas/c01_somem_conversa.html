@@ -3,6 +3,7 @@
 @font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
 body{margin:0;background:#000}</style></head><body>
 <script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
 <script src="../motor/comum_astral.js"></script>
 <script>
 // ===== Reel piloto · série "A culpa é do signo" · Três signos que somem no meio da conversa =====
@@ -11,10 +12,10 @@ GANCHO=['Ele visualizou e sumiu?','A CULPA É DO SIGNO'];
 const conversa=(t,w)=>G('translate(540 740) scale(.74)',celular({t,nome:'Ele',msgs:[{de:'eu',txt:'oi! tudo bem?',at:-1},{de:'eu',txt:'e aí???',at:-1},{de:'eu',txt:'...',at:w(5)}],visto:-1}));
 const SC=[
 cena("Três signos que somem no meio da conversa.",{gancho:1,bg:BG.ceuLua,who:conversa,
-  it:[{i:-1,x:880,y:1120,raw:t=>lua({t,face:'judge',s:.7})},{i:3,x:190,y:1080,raw:G('scale(1.2)',IC.ghost()),bob:1},{i:0,x:170,y:560,q:'3',size:200}],
+  it:[{i:-1,x:880,y:1050,raw:t=>mascote('gato',{t,face:'smirk'})},{i:3,x:190,y:1080,raw:G('scale(1.2)',IC.ghost()),bob:1},{i:0,x:170,y:560,q:'3',size:200}],
   cam:c=>[[0,540,900,1.0],[c.w(0,3),540,860,1.05,.25]]}),
 cena("E não é falta de interesse.",{bg:BG.rosa,it:[{i:0,x:540,y:560,raw:G('scale(2.0)',IC.heart())},{i:3,x:540,y:880,pill:'falta de interesse',size:64,fill:K.CREAM},{i:2,x:540,y:880,raw:bigX(170),spin:-30,d:.35}],
-  fx:(t,w)=>PG(t,w(4),830,1120,lua({t,face:'wink',s:.7})),shake:[2]}),
+  fx:(t,w)=>PG(t,w(4),840,1110,mascote('gato',{t,face:'laugh'})),shake:[2]}),
 signoCena("Primeiro: Gêmeos.",'gemeos','1º',{lua:[880,1130,.55],luaFace:'laugh'}),
 cena("Abriu outras cinco conversas e esqueceu da sua.",{dir:'L',bg:BG.quarto,who:(t,w)=>gente(330,FY,1.05,{t,pose:'type',face:'smile',look:'a'}),
   it:[{i:1,x:760,y:660,raw:G('scale(1.6)',IC.tabs(5)),bob:.6},{i:3,x:760,y:920,pill:'5 conversas',size:56,fill:K.GOLD},{i:5,x:780,y:440,raw:G('scale(1.1)',IC.ghost()),bob:1}],
@@ -25,14 +26,14 @@ cena("Viu uma passagem barata e já está fazendo a mala.",{bg:BG.ceuPlaneta,who
   fx:(t,w)=>t>=w(8)?G(`translate(${f1(-200+(t-w(8))*900)} ${f1(420-(t-w(8))*160)}) scale(1.3)`,IC.plane()):'',kick:[8],
   cam:c=>[[0,540,930,1.0],[c.w(0,7),620,880,1.06,.25]]}),
 envieCena("Manda para aquele amigo que te deixou no vácuo hoje.",[IC.ghost(),'deixou no vácuo',34],6,{look:'d'}),
-signoCena("Terceiro: Aquário.",'aquario','3º',{lua:[880,1140,.55],luaFace:'judge'}),
+signoCena("Terceiro: Aquário.",'aquario','3º',{lua:[880,1140,.55],luaFace:'smirk'}),
 cena("Respondeu na cabeça dele, mas nunca apertou enviar.",{dir:'L',bg:BG.quarto,who:(t,w)=>gente(330,FY,1.05,{t,pose:'chin',face:'think',look:'c'}),
   it:[{i:1,x:690,y:520,raw:thought(440,250,TX(0,-10,'kkkk verdade',46,K.INK)+TX(0,52,'te conto amanhã',36,K.GREY,'middle','',FONT2,700),-1)},
       {i:6,x:790,y:790,ic:IC.send(),lb:'enviar',r:105},{i:7,x:790,y:790,raw:bigX(115),spin:-30}],shake:[7],
   cam:c=>[[0,540,930,1.0],[c.w(0,1),620,760,1.08,.25]]}),
 cena("Qual desses já te deixou no vácuo?",{dir:'Z',bg:BG.palco,
   it:[{i:0,x:230,y:900,sig:'gemeos',r:120,ls:40},{i:1,x:540,y:900,sig:'sagitario',r:120,ls:40},{i:2,x:850,y:900,sig:'aquario',r:120,ls:40},{i:6,x:540,y:560,q:1,size:260,rot:8,bob:1}],
-  fx:(t,w)=>PG(t,.05,540,1660,lua({t,face:'smirk',s:.5}))}),
+  fx:(t,w)=>PG(t,.05,540,1640,mascote('gato',{t,face:'smirk',s:.9}))}),
 comenteCena("Comenta o signo aí embaixo."),
 final("Curta e siga o Culpa do Meu Signo: toda semana tem mais.",{iCurta:0,iSiga:2})];
 start();

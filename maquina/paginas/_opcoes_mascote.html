@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script><script src="../motor/personagens.js"></script>
+<script>
+function painel(letra,nome,sub,inner,seed){return ceu(1.2,{seed})+G('translate(540 860)',inner)+G('translate(540 160)',S(rrp(-420,-70,840,140,40),K.CREAM)+TX(0,22,letra+' · '+nome,64,K.INK))+TXO(540,1500,sub,44,K.CREAM,K.INK,10)}
+const P=[['A','Gato místico','astrologia, tarô e numerologia',G('scale(1.5)',gato({t:1.2})),3],
+ ['B','Cartomante','a "Madame" que lê tudo',G('scale(1.45)',cartomante({t:1.2})),5],
+ ['C','Carta de tarô viva','muda de carta a cada vídeo',G('scale(1.2)',cartaTaro({t:1.2})),9],
+ ['D','A Lua (atual)','olhar de canto',G('scale(2.3)',lua({t:1.2,face:'smirk'})),11],
+ ['E','Sem mascote','pessoas + letra gigante',G('translate(-150 380) scale(.9)',pessoa({t:1.2,pose:'shock',face:'shock',look:'a'}))+G('translate(190 380) scale(.9)',pessoa({t:1.2,pose:'phone',face:'smug',look:'c'}))+TXO(0,-420,'SÓ PODIA SER',70,K.CREAM,K.INK,14)+TXO(0,-320,'ESCORPIÃO',110,K.GOLD,K.INK,18),13]];
+document.body.innerHTML=P.map((p,i)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1620" viewBox="0 0 1080 1620" style="display:block">${painel(...p)}</svg>`).join('');
+</script></body></html>

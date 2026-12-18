@@ -111,7 +111,7 @@ wav = os.path.join(work, "mix.wav")
 with wave.open(wav, "w") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 silent = os.path.join(work, "silent.mp4"); stamp = os.path.join(work, "filmed.json")
-sig = init + "/*" + hashlib.sha1(open(spec.PAGE, "rb").read() + open(os.path.join(HERE, "motor_astral.js"), "rb").read() + open(os.path.join(HERE, "comum_astral.js"), "rb").read()).hexdigest() + "*/"
+sig = init + "/*" + hashlib.sha1(open(spec.PAGE, "rb").read() + open(os.path.join(HERE, "motor_astral.js"), "rb").read() + open(os.path.join(HERE, "comum_astral.js"), "rb").read() + open(os.path.join(HERE, "personagens.js"), "rb").read()).hexdigest() + "*/"
 if not (os.path.exists(silent) and os.path.exists(stamp) and open(stamp).read() == sig):
     subprocess.run([sys.executable, os.path.join(AUD, "film_narr.py"), spec.PAGE, work, init], check=True); open(stamp, "w").write(sig)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", spec.OUT], check=True)

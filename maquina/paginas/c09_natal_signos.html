@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script src="../motor/comum_astral.js"></script>
+<script src="../motor/extras.js"></script>
+<script>
+// ===== Série "Os signos em situação" · Como cada signo vê o Natal (19/12/2026, post extra pedido pelo Igor) =====
+GANCHO=['Como cada signo','VÊ O NATAL'];
+const DOZE=['aries','touro','gemeos','cancer','leao','virgem','libra','escorpiao','sagitario','capricornio','aquario','peixes'];
+// ---- peças só deste vídeo ----
+const ARVORE=(t=0)=>{const bl=['#FF4F8B','#FFC93C','#7FB6FF','#B9A6FF'];let s=S(rrp(-30,150,60,70,8),K.WOOD)
+  +S('M0 -40L-190 170H190Z',K.GREEN)+S('M0 -150L-150 40H150Z',K.GREEN)+S('M0 -250L-110 -80H110Z',K.GREEN);
+  [[-90,130],[60,110],[-20,60],[90,10],[-70,-10],[20,-80],[-40,-140],[50,-170]].forEach(([x,y],i)=>{const on=Math.sin(t*5+i*1.7)>-.3;s+=S(circ(x,y,17),on?bl[i%4]:K.GREY)});
+  return s+F(star4(0,-270,46,K.GOLD),K.GOLD)+Ln(star4(0,-270,46,K.GOLD),K.INK,5)};
+const GORRO=()=>S('M-80 20Q-60 -110 40 -120Q110 -100 120 -30L80 -40Q60 -80 20 -70Q-20 -40 -10 20Z',K.RED)+S(rrp(-100,0,200,44,22),K.WHITE)+S(circ(124,-30,26),K.WHITE);
+const BARALHO=()=>G('rotate(-12)',S(rrp(-80,-110,160,220,16),K.WHITE)+TX(0,30,'♥\uFE0E',90,K.PINK,'middle','',"'DejaVu Sans'",700))+G('translate(70 20) rotate(10)',S(rrp(-80,-110,160,220,16),K.WHITE)+TX(0,30,'♠\uFE0E',90,K.INK,'middle','',"'DejaVu Sans'",700));
+const TROFEU=()=>S('M-80 -110H80Q80 10 0 30Q-80 10 -80 -110Z',K.GOLD)+Ln('M-80 -80Q-140 -80 -120 -20Q-100 10 -60 0M80 -80Q140 -80 120 -20Q100 10 60 0',K.INK,12)+S(rrp(-16,28,32,50,6),K.GOLD2)+S(rrp(-70,76,140,36,10),K.WOOD)+F(star4(0,-50,26,K.WHITE),K.WHITE);
+const POTE=(f='#C77A3A')=>S(rrp(-120,-40,240,110,22),'#D9F2FF')+F(rrp(-104,-20,208,74,16),f)+S(rrp(-134,-70,268,40,16),K.SKY);
+const STORIES=(t,t0,n=5)=>{let s='';for(let k=0;k<n;k++){if(t<t0+.12*k)continue;const x=-320+k*160;s+=Ln(circ(x,0,62),k%2?K.PINK:K.GOLD,12)+S(circ(x,0,50),['#F2C6A0','#C98B62','#8D5A3B','#F6D2B6','#E0955A'][k])}return s};
+const LUPA=()=>Ln('M60 60L150 150',K.INK,40)+Ln('M60 60L150 150',K.WOOD,24)+S(circ(0,0,96),'#D9F2FF')+Ln(circ(0,0,96),K.GOLD,16)+F(ell(-30,-34,26,14),K.WHITE,'opacity=".8"');
+const ROSTO=(c,brava=0)=>S(circ(0,0,62),c)+(brava?Ln('M-34 -20L-10 -10M34 -20L10 -10',K.INK,6):'')+F(circ(-20,0,7),K.INK)+F(circ(20,0,7),K.INK)+Ln(brava?'M-16 30Q0 18 16 30':'M-16 24Q0 34 16 24',K.INK,5);
+const GUARDASOL=()=>Ln('M0 -150V230',K.INK,18)+Ln('M0 -150V230',K.CREAM,8)+S('M-230 -100Q0 -300 230 -100Q170 -130 115 -100Q60 -135 0 -100Q-60 -135 -115 -100Q-170 -130 -230 -100Z',K.PINK)+F('M-115 -100Q-60 -260 0 -230Q-40 -180 -60 -112Z',K.GOLD)+F('M115 -100Q60 -260 0 -230Q40 -180 60 -112Z',K.GOLD);
+const AREIA=()=>F('M-1200 1420Q0 1340 2300 1420V1920H-1200Z','#F2C98A')+F('M-1200 1500Q300 1460 2300 1520',K.SKY,'opacity=".0"');
+const CHINELO=()=>S(ell(-50,0,40,90),K.PINK)+Ln('M-80 -30Q-50 -60 -20 -30',K.INK,10)+S(ell(60,10,40,90),K.TEAL)+Ln('M30 -20Q60 -50 90 -20',K.INK,10);
+const RECEITA=()=>S(rrp(-170,-200,340,400,22),K.CREAM)+F(rrp(-170,-200,340,80,22),K.PINK)+F('M-170 -140H170V-120H-170Z',K.PINK)+TX(0,-145,'RECEITA DA VÓ',34,K.WHITE)
+  +[0,1,2,3].map(i=>F(rrp(-130,-80+i*60,i%2?200:260,18,9),K.LILAC)).join('')+F(ell(110,150,34,22),'#E8B36A','opacity=".7"');
+const PALETA=()=>[K.GOLD,K.PINK,K.LILAC].map((c,i)=>S(circ(-110+i*110,0,44),c)).join('')+S(rrp(-170,-70,340,140,30),'none')+Ln(rrp(-170,-70,340,140,30),K.INK,6);
+const ENVELOPE=()=>S(rrp(-190,-130,380,260,20),K.WHITE)+Ln('M-190 -130L0 20L190 -130',K.INK,8)+S(circ(0,30,34),K.RED)+F(star4(0,30,18,K.GOLD),K.GOLD)+TX(0,112,'Querido Papai Noel',30,K.PINK2,'middle','',FONT2,800);
+const CASINHA=()=>G('scale(.9)',CASA())+[-140,-50,40,130].map((x,i)=>G(`translate(${x} ${-310-(i%2)*20})`,S(circ(0,0,34),['#F2C6A0','#8D5A3B','#C98B62','#F6D2B6'][i])+F(circ(-10,-2,4),K.INK)+F(circ(10,-2,4),K.INK)+Ln('M-10 12Q0 20 10 12',K.INK,3))).join('');
+const SC=[
+cena("Como cada signo vê o Natal.",{gancho:1,bg:BG.palco,
+  it:[{i:-1,x:540,y:800,raw:t=>G('scale(1.1)',ARVORE(t))},...DOZE.map((id,k)=>({i:-1,at:.04*k,x:[150,320,540,760,930,950,930,760,540,320,150,130][k],y:[560,500,480,500,560,790,1020,1100,1110,1100,1020,790][k],sig:id,r:62,label:false}))],
+  fx:(t,w)=>sparkle(540,560,1.3,t)+sparkle(240,1300,1,t,2,K.PINK),cam:c=>[[0,540,940,1.0],[c.dur,540,900,1.05,.3]]}),
+cena("Espera chegar no seu.",{dir:'Z',bg:BG.ceu,
+  it:[...DOZE.map((id,k)=>({i:-1,at:.03*k,x:[160,413,667,920][k%4],y:[600,820,1040][Math.floor(k/4)],sig:id,r:80,label:false,bob:1})),{i:2,x:540,y:400,pill:'o seu vem aí',size:64,fill:K.GOLD},GATO(1,'smirk',540,1640,.62)],
+  cam:c=>[[0,540,930,1.0],[c.w(0,2),540,900,1.05,.3]]}),
+cena("Pra Áries, Natal é competição: até o jogo depois da ceia ele quer ganhar.",{dir:'L',bg:BG.palco,who:(t,w)=>gente(260,FY,1.05,{t,pose:t>=w(10)?'wave':'point',face:t>=w(10)?'laugh':'smug',look:'b'}),
+  it:[TOPO('aries'),{i:3,x:740,y:560,pill:'competição',size:60,fill:K.PINK},{i:6,x:760,y:880,raw:G('scale(1.05)',BARALHO())},{i:11,x:760,y:1090,raw:G('scale(.7)',TROFEU())},GATO(12,'shock',920,1640,.5)],
+  fx:(t,w)=>t>=w(11)?burst(760,1070,100,14,t,K.GOLD,30):'',shake:[11],cam:c=>[[0,540,930,1.0],[c.w(0,6),600,880,1.05,.3]]}),
+cena("Pra Touro, Natal é a sobra do dia vinte e cinco: o melhor almoço do ano.",{dir:'R',bg:BG.rosa,who:(t,w)=>gente(260,FY,1.05,{t,pose:'stand',face:t>=w(9)?'laugh':'smile',look:'e'}),
+  it:[TOPO('touro'),{i:4,x:760,y:560,ic:IC.clock(12),lb:'dia 25',r:96},{i:3,x:760,y:880,raw:G('scale(1.05)',POTE())},{i:3,d:.15,x:760,y:830,raw:G('scale(.55)',PERNIL())},{i:10,x:740,y:1120,pill:'melhor almoço',size:52,fill:K.GOLD},GATO(9,'laugh',920,1640,.5)],
+  kick:[10],cam:c=>[[0,540,930,1.0],[c.w(0,3),600,880,1.05,.3]]}),
+cena("Pra Gêmeos, Natal é conteúdo: vinte stories antes da ceia.",{dir:'L',bg:BG.ceu,who:(t,w)=>gente(270,FY,1.05,{t,pose:'phone',face:'smile',look:'c'}),
+  it:[TOPO('gemeos'),{i:3,x:740,y:560,pill:'conteúdo',size:60,fill:K.PINK},{i:4,x:860,y:800,raw:(t,t0)=>G('scale(.85)',STORIES(t,t0,4))},{i:4,x:740,y:1060,q:'20',size:190,col:K.GOLD},GATO(6,'shock',920,1640,.5)],
+  kick:[4],cam:c=>[[0,540,930,1.0],[c.w(0,4),560,860,1.05,.3]]}),
+cena("Pra Câncer, Natal é casa cheia: chama até o vizinho pra ceia.",{dir:'R',bg:BG.palco,who:(t,w)=>gente(240,FY,1.0,{t,pose:'wave',face:'laugh',look:'d'}),
+  it:[TOPO('cancer'),{i:4,x:740,y:540,pill:'casa cheia',size:60,fill:K.GOLD},{i:4,x:720,y:960,raw:G('scale(.9)',CASINHA())},{i:7,x:740,y:1110,pill:'+ o vizinho',size:50,fill:K.PINK},GATO(8,'shock',920,1640,.5)],
+  kick:[7],cam:c=>[[0,540,930,1.0],[c.w(0,4),600,900,1.05,.3]]}),
+cena("Pra Leão, Natal é palco: faz questão de ser o Papai Noel só pelos aplausos.",{dir:'L',bg:BG.palco,who:(t,w)=>gente(320,FY,1.1,{t,pose:t>=w(11)?'wave':'stand',face:'smug',look:'c',lk:{shirt:K.RED,pants:K.RED}})+(t>=w(8)?PG(t,w(8),330,FY-770*1.1-70,G('scale(.95)',GORRO())):''),
+  it:[TOPO('leao'),{i:4,x:770,y:560,pill:'palco',size:64,fill:K.GOLD},{i:11,x:780,y:860,ic:IC.heart(),lb:'aplausos',r:96},{i:11,d:.1,x:800,y:1080,raw:G('scale(.7)',IC.crown())}],
+  fx:(t,w)=>t>=w(11)?sparkle(640,700,1.2,t)+sparkle(900,1040,1,t,2,K.PINK)+sparkle(160,700,1,t,3):'',cam:c=>[[0,540,930,1.0],[c.w(0,8),480,880,1.06,.3]]}),
+cena("Pra Virgem, Natal é projeto: a árvore tem paleta de cores e ninguém mexe nas bolinhas.",{dir:'R',bg:BG.ceu,who:(t,w)=>gente(240,FY,1.0,{t,pose:t>=w(10)?'arms':'chin',face:t>=w(10)?'smug':'think',look:'a'}),
+  it:[TOPO('virgem'),{i:3,x:760,y:540,pill:'projeto',size:60,fill:K.TEAL,col:K.WHITE},{i:5,x:720,y:860,raw:t=>G('scale(.95)',ARVORE(t))},{i:7,x:720,y:1110,raw:G('scale(.85)',PALETA())},{i:11,x:930,y:780,no:40},GATO(11,'shock',920,1640,.5)],
+  shake:[11],cam:c=>[[0,540,930,1.0],[c.w(0,5),600,920,1.04,.3]]}),
+envieCena("Manda pra aquele parente que vai se achar nesse vídeo.",[G('scale(.42)',ARVORE(0)),'aquele parente',34],3,{look:'b'}),
+cena("Pra Libra, Natal é diplomacia: passa a noite apartando discussão de tio.",{dir:'L',bg:BG.rosa,who:(t,w)=>gente(230,FY,1.0,{t,pose:'shrug',face:'worry',look:'e'}),
+  it:[TOPO('libra'),{i:3,x:760,y:475,pill:'diplomacia',size:60,fill:K.LILAC2,col:K.WHITE},{i:-1,x:700,y:960,raw:t=>G('scale(.75)',BALANCA(t,1))},{i:7,x:528,y:700,raw:ROSTO('#C98B62',1)},{i:7,d:.12,x:872,y:700,raw:ROSTO('#F2C6A0',1)},{i:7,d:.2,x:528,y:570,raw:bubble(130,90,TX(0,16,'!!',50,K.PINK),'b')},{i:7,d:.28,x:872,y:570,raw:bubble(130,90,TX(0,16,'!!',50,K.PINK),'b')}],
+  shake:[7],cam:c=>[[0,540,930,1.0],[c.w(0,7),600,860,1.05,.3]]}),
+cena("Pra Escorpião, Natal é investigação: já sabe quem não fala com quem.",{dir:'R',bg:BG.ceu,who:(t,w)=>gente(260,FY,1.05,{t,pose:'chin',face:'smug',look:'d'}),
+  it:[TOPO('escorpiao'),{i:3,x:740,y:540,pill:'investigação',size:56,fill:K.PINK},{i:3,x:740,y:820,raw:G('scale(1.05)',LUPA())},{i:6,x:620,y:1100,raw:ROSTO('#8D5A3B')},{i:8,x:900,y:1100,raw:ROSTO('#F6D2B6')},{i:9,x:760,y:1100,no:34},GATO(5,'smirk',920,1640,.5)],
+  kick:[9],cam:c=>[[0,540,930,1.0],[c.w(0,6),620,960,1.05,.3]]}),
+cena("Pra Sagitário, Natal bom é longe: na praia, de chinelo.",{dir:'L',bg:t=>ceu(t,{seed:5,top:'#3B4FB8',mid:'#5A6FD0',bot:'#F2A36A'})+AREIA(),who:(t,w)=>gente(300,FY,1.05,{t,pose:'wave',face:'laugh',look:'c',lk:{shirt:K.TEAL}}),
+  it:[TOPO('sagitario'),{i:5,x:700,y:500,ic:IC.plane(),lb:'longe',r:90},{i:7,x:760,y:1000,raw:G('scale(.85)',GUARDASOL())},{i:7,d:.1,x:930,y:430,raw:G('scale(1.2)',IC.sun())},{i:9,x:780,y:1130,raw:G('scale(.8)',CHINELO())}],
+  fx:(t,w)=>t>=w(7)?sparkle(920,620,1,t):'',cam:c=>[[0,540,930,1.0],[c.w(0,7),600,920,1.04,.3]]}),
+cena("Pra Capricórnio, Natal é tradição: a receita da avó, sem mudar uma vírgula.",{dir:'R',bg:BG.palco,who:(t,w)=>gente(250,FY,1.05,{t,pose:t>=w(9)?'arms':'stand',face:'smug',look:'b'}),
+  it:[TOPO('capricornio'),{i:3,x:740,y:540,pill:'tradição',size:60,fill:K.GOLD},{i:5,x:740,y:870,raw:G('scale(.95)',RECEITA())},{i:9,x:900,y:1070,ok:40},GATO(10,'laugh',920,1640,.5)],
+  kick:[9],cam:c=>[[0,540,930,1.0],[c.w(0,5),620,900,1.05,.3]]}),
+cena("Pra Aquário, Natal é do contra: dá um presente que ninguém entende.",{dir:'L',bg:BG.rosa,who:(t,w)=>gente(260,FY,1.05,{t,pose:t>=w(8)?'shrug':'stand',face:t>=w(8)?'shock':'smile',look:'e'}),
+  it:[TOPO('aquario'),{i:3,x:740,y:540,pill:'do contra',size:60,fill:K.TEAL,col:K.WHITE},{i:6,x:760,y:960,raw:G('scale(1.25) rotate(-6)',PRES(K.LILAC2,K.TEAL))},{i:9,x:780,y:700,q:'?',size:200,col:K.GOLD,rot:10,bob:1},{i:10,d:.1,x:950,y:820,q:'?',size:120,col:K.PINK,rot:-12,bob:1},GATO(9,'shock',920,1640,.5)],
+  shake:[9],cam:c=>[[0,540,930,1.0],[c.w(0,6),600,900,1.05,.3]]}),
+cena("E pra Peixes, Natal é magia: ainda escreve carta pro Papai Noel.",{dir:'R',bg:BG.ceuLua,who:(t,w)=>gente(260,FY,1.05,{t,pose:'stand',face:'smile',look:'a'}),
+  it:[TOPO('peixes'),{i:4,x:740,y:540,pill:'magia',size:64,fill:K.LILAC2,col:K.WHITE},{i:6,x:740,y:860,raw:ENVELOPE()},{i:9,x:880,y:690,raw:G('scale(.6) rotate(14)',GORRO())}],
+  fx:(t,w)=>t>=w(4)?sparkle(560,680,1.2,t)+sparkle(920,760,1,t,2,K.PINK)+sparkle(600,1120,.9,t,4,K.LILAC)+sparkle(950,1120,1,t,1):'',cam:c=>[[0,540,930,1.0],[c.w(0,6),600,900,1.05,.3]]}),
+cena("Qual desses é você?",{dir:'Z',bg:BG.palco,
+  it:[...DOZE.map((id,k)=>({i:0,d:.04*k,x:[160,413,667,920][k%4],y:[560,830,1100][Math.floor(k/4)],sig:id,r:76,ls:28})),{i:2,x:540,y:350,q:1,size:180,rot:8,bob:1}],
+  fx:(t,w)=>PG(t,.05,540,1560,mascote('gato',{t,face:'smirk',s:.8}))}),
+comenteCena("Comenta o seu signo aí embaixo."),
+final("Curta e siga o Culpa do Meu Signo: tem signo novo todo dia.",{iCurta:0,iSiga:2})];
+start();
+</script></body></html>

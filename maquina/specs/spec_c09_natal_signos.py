@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c09_natal_signos.html'
+OUT = '/home/claude/final_cms/c09_natal_signos_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c09_natal_signos.mp3'
+SPEED = 1.15
+MUSIC = 'bright'
+COVER_T = 2.7
+_T = ['Como cada signo vê o Natal.', 'Espera chegar no seu.', 'Pra Áries, Natal é competição: até o jogo depois da ceia ele quer ganhar.', 'Pra Touro, Natal é a sobra do dia vinte e cinco: o melhor almoço do ano.', 'Pra Gêmeos, Natal é conteúdo: vinte stories antes da ceia.', 'Pra Câncer, Natal é casa cheia: chama até o vizinho pra ceia.', 'Pra Leão, Natal é palco: faz questão de ser o Papai Noel só pelos aplausos.', 'Pra Virgem, Natal é projeto: a árvore tem paleta de cores e ninguém mexe nas bolinhas.', 'Manda pra aquele parente que vai se achar nesse vídeo.', 'Pra Libra, Natal é diplomacia: passa a noite apartando discussão de tio.', 'Pra Escorpião, Natal é investigação: já sabe quem não fala com quem.', 'Pra Sagitário, Natal bom é longe: na praia, de chinelo.', 'Pra Capricórnio, Natal é tradição: a receita da avó, sem mudar uma vírgula.', 'Pra Aquário, Natal é do contra: dá um presente que ninguém entende.', 'E pra Peixes, Natal é magia: ainda escreve carta pro Papai Noel.', 'Qual desses é você?', 'Comenta o seu signo aí embaixo.', 'Curta e siga o Culpa do Meu Signo: tem signo novo todo dia.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c09_natal_signos'

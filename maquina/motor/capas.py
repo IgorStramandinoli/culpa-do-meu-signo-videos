@@ -2,6 +2,8 @@
 # l1 = linha pequena, l2 = palavra grande, tiradas do gancho do roteiro. cena/t = quadro de fundo da própria página.
 # draw (opcional) = expressão JS que desenha uma cena própria para a capa, com as peças do motor (t = tempo).
 CAPAS = {
+    'c09_natal_signos': dict(page='c09_natal_signos.html', cena=0, t=1.5, l1='Como cada signo', l2='VÊ O NATAL',
+        draw="ceu(t,{seed:17,top:'#2E1E6E',mid:'#23124A',bot:'#140A2E'})+G('translate(540 600) scale(1.15)',ARVORE(1))+['aries','leao','escorpiao','peixes','gemeos','capricornio'].map((id,k)=>G(`translate(${[150,930,150,930,150,930][k]} ${[380,380,640,640,1420,1420][k]})`,signo(id,{r:80,label:false,t}))).join('')+G('translate(540 1560)',mascote('gato',{t:1,face:'laugh',s:1.2}))"),
     'c08_carta_2027': dict(page='c08_carta_2027.html', cena=0, t=1.5, l1='Escolhe uma carta:', l2='RECADO 2027',
         draw="ceu(t,{seed:21})+G('translate(230 560) rotate(-8)',VERSO(1))+G('translate(540 520)',VERSO(2,1))+G('translate(850 560) rotate(8)',VERSO(3))+G('translate(540 1590)',mascote('cartomante',{t:1,s:1.1}))"),
     'c07_ceia_natal': dict(page='c07_ceia_natal.html', cena=0, t=1.5, l1='Os signos na', l2='CEIA DE NATAL',

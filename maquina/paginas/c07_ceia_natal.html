@@ -30,7 +30,7 @@ cena("Libra não escolheu entre pernil e peru e comeu os dois.",{dir:'R',bg:BG.c
 cena("Touro já está no terceiro prato.",{dir:'L',bg:BG.rosa,who:(t,w)=>gente(300,FY,1.05,{t,pose:'stand',face:'laugh',look:'e'}),
   it:[TOPO('touro'),{i:3,x:740,y:1000,raw:G('scale(1.1)',PRATO(K.GOLD))},{i:4,x:740,y:920,raw:G('scale(1.1)',PRATO(K.PINK))},{i:5,x:740,y:840,raw:G('scale(1.1)',PRATO(K.TEAL))},{i:4,x:740,y:620,q:'3º',size:170},GATO(5,'shock',920,1110,.45)],
   kick:[3,4,5]}),
-cena("E Sagitário dormiu no sofá antes da meia-noite.",{dir:'R',bg:BG.quarto,
+cena("E Sagitário dormiu no sofá antes da meia-noite.",{dir:'R',bg:BG.rosa,
   it:[TOPO('sagitario',1),{i:-1,x:540,y:920,raw:G('scale(1.25)',SOFA())},{i:5,x:820,y:560,ic:IC.clock(11),lb:'23h50',r:92}],
   fx:(t,w)=>G('translate(470 860)',F(circ(0,0,60),'#F2C6A0')+Ln('M-30 -4Q-18 6 -6 -4M6 -4Q18 6 30 -4',K.INK,6)+F('M-62 -10Q-60 -70 0 -70Q60 -70 62 -10Q40 -40 0 -40Q-40 -40 -62 -10Z','#E8C36A'))+(t>=w(2)?TXO(600,760-((t-w(2))*50%80),'Zzz',80,K.LILAC,K.INK,10):''),
   cam:c=>[[0,540,930,1.0],[c.w(0,2),540,880,1.05,.3]]}),

@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c04_capricornio.html'
+OUT = '/home/claude/final_cms/c04_capricornio_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c04_capricornio.mp3'
+SPEED = 1.15
+MUSIC = 'focus'
+COVER_T = 2.7
+_T = ['O Sol entrou em Capricórnio hoje.', 'Então vamos de Capricórnio em trinta segundos.', 'Tem planilha até pra organizar o Natal.', 'Diz que não liga pra aniversário, mas lembra quem esqueceu o dele.', 'Responde ok e você passa o dia achando que ele está bravo.', 'Trabalha nas férias e chama isso de descanso.', 'Manda pro capricorniano que vai ver isso no intervalo do trabalho.', 'Mas quando gosta de alguém, resolve a sua vida antes de você pedir.', 'Você é de Capricórnio ou convive com um?', 'Comenta aí embaixo.', 'Curta e siga o Culpa do Meu Signo: cada signo tem a sua vez.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c04_capricornio'

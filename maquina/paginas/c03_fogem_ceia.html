@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script src="../motor/comum_astral.js"></script>
+<script src="../motor/extras.js"></script>
+<script>
+// ===== Série "A culpa é do signo" (ranking de 3) · Três signos que fogem da ceia de Natal (20/12/2026) =====
+GANCHO=['3 signos que','FOGEM DA CEIA'];
+const SC=[
+cena("Três signos que fogem da ceia de Natal.",{gancho:1,bg:BG.palco,
+  it:[{i:-1,x:540,y:900,raw:t=>MESA(t)},{i:0,x:170,y:560,q:'3',size:200},{i:5,x:540,y:560,raw:G('scale(.9)',PRES())},GATO(3,'smirk',880,1080,.6)],
+  fx:(t,w)=>t>=w(3)?G(`translate(${f1(980+Math.min(1,(t-w(3))*1.2)*260)} 1000)`,Ln('M-60 0H60M-60 30H30M-60 -30H40',K.CREAM,8,'opacity=".6"')):'',
+  cam:c=>[[0,540,940,1.0],[c.w(0,3),540,920,1.04,.3]]}),
+cena("E a desculpa é sempre ótima.",{bg:BG.rosa,it:[{i:2,x:540,y:560,pill:'a desculpa',size:70,fill:K.CREAM},{i:4,x:540,y:800,q:'10/10',size:170},GATO(4,'laugh',540,1060,.7)],
+  fx:(t,w)=>t>=w(4)?burst(540,780,230,16,t,K.GOLD,34)+sparkle(260,700,1.2,t)+sparkle(820,880,1,t,2,K.PINK):'',kick:[4]}),
+signoCena("Primeiro: Aquário.",'aquario','1º',{lua:[880,1130,.55],luaFace:'laugh'}),
+cena("Disse que tinha outro compromisso e foi dormir às dez.",{dir:'L',bg:BG.quarto,who:(t,w)=>gente(300,FY,1.05,{t,pose:t>=w(6)?'stand':'phone',face:t>=w(6)?'bored':'smug',look:'d'}),
+  it:[{i:2,x:720,y:560,raw:bubble(460,170,TX(0,-6,'tenho outro',46,K.INK)+TX(0,46,'compromisso!',46,K.PINK),'bl'),rot:-3},
+      {i:9,x:740,y:860,ic:IC.clock(10),lb:'22h',r:100},GATO(9,'shock',930,1090,.5)],
+  fx:(t,w)=>t>=w(7)?TXO(470,760-((t-w(7))*40%60),'Zzz',70,K.LILAC,K.INK,10):'',
+  cam:c=>[[0,540,930,1.0],[c.w(0,9),560,880,1.05,.3]]}),
+signoCena("Segundo: Capricórnio.",'capricornio','2º',{dir:'R',lua:[200,1140,.55],luaFace:'shock'}),
+cena("Ficou respondendo e-mail de trabalho até a meia-noite.",{dir:'L',bg:BG.quarto,who:(t,w)=>gente(260,FY,1.0,{t,pose:'type',face:'bored',look:'b'}),
+  it:[{i:1,x:700,y:700,raw:G('scale(1.15)',NOTE())},{i:2,x:700,y:470,pill:'e-mail de trabalho',size:48,fill:K.CREAM},{i:7,x:760,y:1000,pill:'00h',size:64,fill:K.PINK},GATO(7,'smirk',940,1060,.45)],
+  cam:c=>[[0,540,930,1.0],[c.w(0,1),580,860,1.05,.3]]}),
+envieCena("Manda pra quem já avisou que vai passar só rapidinho.",[G('scale(.8)',IC.clock(9)),'só rapidinho',36],8,{look:'c'}),
+signoCena("Terceiro: Escorpião.",'escorpiao','3º',{lua:[880,1140,.55],luaFace:'smirk'}),
+cena("Ficou no carro esperando a visita ir embora.",{dir:'R',bg:BG.ceu,
+  it:[{i:-1,x:540,y:880,raw:G('scale(1.25)',CARRO())},{i:3,x:600,y:520,raw:thought(420,170,TX(0,-6,'já foram',46,K.INK)+TX(0,44,'embora?',46,K.PINK),1),rot:3},
+      {i:5,x:200,y:560,ic:IC.clock(11),lb:'esperando',r:90},GATO(7,'laugh',880,1100,.55)],
+  fx:(t,w)=>G('translate(470 750)',F(circ(0,0,46),'#8D5A3B')+F(circ(-16,-6,7),K.INK)+F(circ(16,-6,7),K.INK)),
+  cam:c=>[[0,540,930,1.0],[c.w(0,3),560,820,1.05,.3]]}),
+cena("Qual desses tem na sua família?",{dir:'Z',bg:BG.palco,
+  it:[{i:0,x:230,y:900,sig:'aquario',r:120,ls:40},{i:1,x:540,y:900,sig:'capricornio',r:120,ls:40},{i:2,x:850,y:900,sig:'escorpiao',r:120,ls:40},{i:5,x:540,y:560,q:1,size:260,rot:8,bob:1}],
+  fx:(t,w)=>PG(t,.05,540,1640,mascote('gato',{t,face:'smirk',s:.9}))}),
+comenteCena("Comenta o signo aí embaixo."),
+final("Curta e siga o Culpa do Meu Signo: tem signo novo todo dia.",{iCurta:0,iSiga:2})];
+start();
+</script></body></html>

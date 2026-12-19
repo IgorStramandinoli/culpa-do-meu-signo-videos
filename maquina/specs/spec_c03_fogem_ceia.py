@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c03_fogem_ceia.html'
+OUT = '/home/claude/final_cms/c03_fogem_ceia_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c03_fogem_ceia.mp3'
+SPEED = 1.15
+MUSIC = 'bright'
+COVER_T = 2.7
+_T = ['Três signos que fogem da ceia de Natal.', 'E a desculpa é sempre ótima.', 'Primeiro: Aquário.', 'Disse que tinha outro compromisso e foi dormir às dez.', 'Segundo: Capricórnio.', 'Ficou respondendo e-mail de trabalho até a meia-noite.', 'Manda pra quem já avisou que vai passar só rapidinho.', 'Terceiro: Escorpião.', 'Ficou no carro esperando a visita ir embora.', 'Qual desses tem na sua família?', 'Comenta o signo aí embaixo.', 'Curta e siga o Culpa do Meu Signo: tem signo novo todo dia.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c03_fogem_ceia'

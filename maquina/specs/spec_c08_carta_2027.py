@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c08_carta_2027.html'
+OUT = '/home/claude/final_cms/c08_carta_2027_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c08_carta_2027.mp3'
+SPEED = 1.15
+MUSIC = 'warm'
+COVER_T = 2.7
+_T = ['Escolhe uma carta: ela tem um recado pro seu 2027.', 'Um, dois ou três. Já escolheu?', 'Carta um: a Estrela.', 'Esperança de volta e um recomeço que você nem esperava.', 'Carta dois: o Sol.', 'Ano de aparecer, ser visto e parar de se esconder.', 'Carta três: a Roda da Fortuna.', 'Uma virada que muda o rumo da sua história.', 'Manda pra quem você quer ver feliz em 2027.', 'Comenta o número da carta que você escolheu.', 'Curta e siga o Culpa do Meu Signo: toda semana tem carta nova.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c08_carta_2027'

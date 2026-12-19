@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script src="../motor/comum_astral.js"></script>
+<script src="../motor/extras.js"></script>
+<script>
+// ===== Série "O signo em 30 segundos" · O Sol entrou em Capricórnio (21/12/2026) =====
+// Fonte: solstício e entrada do Sol em Capricórnio em 21/12/2026 às 17h50 de Brasília (Catraca Livre / Olhar Digital, cálculo Star Walk).
+GANCHO=['O Sol entrou em','CAPRICÓRNIO'];
+const SC=[
+cena("O Sol entrou em Capricórnio hoje.",{gancho:1,bg:BG.ceu,
+  it:[{i:-1,x:300,y:640,raw:G('scale(1.7)',IC.sun()),spin:0},{i:-1,x:640,y:900,sig:'capricornio',r:150,label:false},{i:5,x:640,y:1110,pill:'hoje · 21/12',size:50,fill:K.GOLD},LUAR(2,'wink',190,1040,.55)],
+  fx:(t,w)=>t>=w(2)?burst(640,900,200,16,t,K.GOLD,32):'',cam:c=>[[0,540,920,1.0],[c.w(0,4),540,900,1.04,.3]]}),
+cena("Então vamos de Capricórnio em trinta segundos.",{dir:'R',bg:BG.rosa,
+  it:[{i:0,x:540,y:600,raw:G('scale(1.8)',IC.alarm()),bob:.5},{i:5,x:540,y:880,q:'30s',size:190},GATO(1,'smirk',880,1070,.6),{i:3,x:200,y:1040,sig:'capricornio',r:80,label:false}],
+  shake:[5],kick:[5]}),
+cena("Tem planilha até pra organizar o Natal.",{dir:'L',bg:BG.ceu,
+  it:[TOPO('capricornio'),{i:1,x:540,y:740,raw:t=>G('scale(1.35)',PLANILHA(t,[-1,-1,-1,99])),rot:-3},GATO(6,'laugh',900,1050,.55)],
+  cam:c=>[[0,540,920,1.0],[c.w(0,1),540,800,1.06,.3]]}),
+cena("Diz que não liga pra aniversário, mas lembra quem esqueceu o dele.",{dir:'R',bg:BG.rosa,who:(t,w)=>gente(280,FY,1.05,{t,pose:t>=w(6)?'chin':'arms',face:t>=w(6)?'smug':'bored',look:'b'}),
+  it:[TOPO('capricornio'),{i:0,x:730,y:520,raw:bubble(380,150,TX(0,18,'nem ligo.',54,K.INK),'bl'),rot:-3},
+      {i:7,x:720,y:850,raw:t=>card(400,300,TX(0,-80,'NÃO ESQUEÇO:',36,K.PINK)+TX(0,-10,'Ana · 2019',38,K.INK,'middle','',FONT2,700)+TX(0,50,'Léo · 2021',38,K.INK,'middle','',FONT2,700)+TX(0,110,'tia Rô · 2023',38,K.INK,'middle','',FONT2,700),K.WHITE),rot:4}],
+  cam:c=>[[0,540,930,1.0],[c.w(0,7),580,860,1.05,.3]]}),
+cena("Responde ok e você passa o dia achando que ele está bravo.",{dir:'L',bg:BG.quarto,who:(t,w)=>gente(260,FY,1.0,{t,pose:'phone',face:t>=w(7)?'worry':'calm',look:'a'})+
+    G('translate(700 740) scale(.85)',celular({t,nome:'Ele ♑',msgs:[{de:'eu',txt:'saudade! vamos sair?',at:-1},{de:'ele',txt:'ok.',at:w(1)}]})),
+  it:[{i:9,x:640,y:1060,pill:'ele está bravo??',size:46,fill:K.PINK},GATO(11,'shock',160,480,.5)],shake:[11],
+  cam:c=>[[0,540,930,1.0],[c.w(0,1),560,860,1.04,.3]]}),
+cena("Trabalha nas férias e chama isso de descanso.",{dir:'R',bg:BG.ceuPlaneta,who:(t,w)=>gente(260,FY,1.0,{t,pose:'type',face:t>=w(7)?'smile':'bored',look:'b'}),
+  it:[TOPO('capricornio'),{i:2,x:720,y:470,pill:'férias',size:60,fill:K.GOLD},{i:0,x:720,y:720,raw:G('scale(1.1)',NOTE())},{i:7,x:720,y:990,pill:'descanso?',size:54,fill:K.CREAM},
+      {i:4,x:560,y:960,raw:G('scale(1.1)',IC.coffee())},GATO(7,'laugh',930,1080,.45)],
+  cam:c=>[[0,540,930,1.0],[c.w(0,2),560,860,1.05,.3]]}),
+envieCena("Manda pro capricorniano que vai ver isso no intervalo do trabalho.",[signo('capricornio',{r:80,label:false}),'o capricorniano',34],2,{look:'e'}),
+cena("Mas quando gosta de alguém, resolve a sua vida antes de você pedir.",{dir:'Z',bg:BG.rosa,
+  it:[TOPO('capricornio'),{i:2,x:230,y:640,raw:G('scale(1.6)',IC.heart()),bob:1},{i:5,x:640,y:760,raw:t=>LISTA(t,['mudança','currículo','viagem'],[cW(5)+.3,cW(7)+.1,cW(9)])},GATO(12,'laugh',880,1080,.55)],
+  who:(t,w)=>(cW=w,''),fx:(t,w)=>(t>=w(5)?sparkle(250,880,1.1,t)+sparkle(930,560,.9,t,2,K.PINK):''),
+  cam:c=>[[0,540,930,1.0],[c.w(0,5),600,820,1.05,.3]]}),
+cena("Você é de Capricórnio ou convive com um?",{dir:'Z',bg:BG.palco,
+  it:[{i:3,x:540,y:620,sig:'capricornio',r:150,ls:44},{i:4,x:300,y:960,pill:'sou eu',size:60,fill:K.GOLD},{i:6,x:780,y:960,pill:'convivo',size:60,fill:K.PINK},{i:7,x:880,y:420,q:1,size:200,rot:10}],
+  fx:(t,w)=>PG(t,.05,540,1640,mascote('gato',{t,face:'smirk',s:.9}))}),
+comenteCena("Comenta aí embaixo."),
+final("Curta e siga o Culpa do Meu Signo: cada signo tem a sua vez.",{iCurta:0,iSiga:2})];
+let cW=()=>99;
+start();
+</script></body></html>

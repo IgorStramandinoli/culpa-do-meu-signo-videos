@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script src="../motor/comum_astral.js"></script>
+<script src="../motor/extras.js"></script>
+<script>
+// ===== Série "Os signos em situação" · Os signos na ceia de Natal (24/12/2026) =====
+GANCHO=['Os signos na','CEIA DE NATAL'];
+const SIX=['leao','gemeos','virgem','libra','touro','sagitario'];
+const SC=[
+cena("Os signos na ceia de Natal.",{gancho:1,bg:BG.palco,
+  it:[{i:-1,x:540,y:1000,raw:t=>G('scale(1.15)',MESA(t))},...SIX.map((id,k)=>({i:1,d:.07*k,x:[170,400,680,910,260,820][k],y:[560,470,470,560,760,760][k],sig:id,r:78,label:false}))],
+  fx:(t,w)=>t>=w(3)?sparkle(540,640,1.2,t)+sparkle(110,960,1,t,2,K.PINK):'',cam:c=>[[0,540,940,1.0],[c.w(0,3),540,920,1.04,.3]]}),
+cena("Leão chegou atrasado, mas de roupa nova.",{dir:'L',bg:BG.ceu,who:(t,w)=>gente(320,FY,1.08,{t,pose:'wave',face:'smug',look:'b',lk:{shirt:K.GOLD}})+(t>=w(5)?PG(t,w(5),320,FY-770*1.08-120,G('scale(.8)',IC.crown())):''),
+  it:[TOPO('leao'),{i:2,x:770,y:560,ic:IC.clock(11),lb:'23h40',r:96},{i:5,x:770,y:880,pill:'roupa nova',size:56,fill:K.PINK},GATO(6,'shock',920,1080,.5)],
+  fx:(t,w)=>t>=w(5)?sparkle(560,600,1.2,t)+sparkle(160,760,1,t,2,K.PINK):'',cam:c=>[[0,540,930,1.0],[c.w(0,5),540,880,1.05,.3]]}),
+cena("Gêmeos contou a fofoca da família antes da sobremesa.",{dir:'R',bg:BG.rosa,who:(t,w)=>gente(300,FY,1.05,{t,pose:'point',face:'laugh',look:'c'}),
+  it:[TOPO('gemeos'),{i:3,x:720,y:540,raw:bubble(450,180,TX(0,-6,'VOCÊS NÃO',50,K.INK)+TX(0,50,'SABEM DA MAIOR!',44,K.PINK),'bl'),rot:-4},{i:8,x:740,y:900,raw:G('scale(1.15)',PUDIM())},GATO(5,'shock',930,1100,.45)],
+  shake:[3],cam:c=>[[0,540,930,1.0],[c.w(0,3),580,840,1.06,.3]]}),
+cena("Virgem reorganizou a mesa que a tia montou.",{dir:'L',bg:BG.palco,who:(t,w)=>(cR=w,gente(200,FY,1.0,{t,pose:'chin',face:'think',look:'d'})),
+  it:[TOPO('virgem'),{i:-1,x:640,y:900,raw:t=>G(`rotate(${t<cR(1)?-6:0})`,MESA(t))},{i:1,x:640,y:560,pill:'agora sim.',size:56,fill:K.TEAL,col:K.WHITE},{i:1,d:.2,x:880,y:560,raw:check(40)}],
+  cam:c=>[[0,540,930,1.0],[c.w(0,1),600,880,1.05,.3]]}),
+envieCena("Manda no grupo da família e vê quem se reconhece.",[G('scale(.36)',MESA(0)),'grupo da família',34],3,{look:'e'}),
+cena("Libra não escolheu entre pernil e peru e comeu os dois.",{dir:'R',bg:BG.ceu,who:(t,w)=>gente(230,FY,1.0,{t,pose:t>=w(8)?'shrug':'chin',face:t>=w(8)?'laugh':'think',look:'a'}),
+  it:[TOPO('libra'),{i:1,x:680,y:740,raw:t=>BALANCA(t,1)},{i:4,x:450,y:690,raw:G('scale(.7)',PERNIL())},{i:6,x:910,y:690,raw:G('scale(.6)',PERU())},{i:8,x:680,y:1020,pill:'os dois!',size:56,fill:K.PINK}],
+  cam:c=>[[0,540,930,1.0],[c.w(0,4),600,860,1.04,.3]]}),
+cena("Touro já está no terceiro prato.",{dir:'L',bg:BG.rosa,who:(t,w)=>gente(300,FY,1.05,{t,pose:'stand',face:'laugh',look:'e'}),
+  it:[TOPO('touro'),{i:3,x:740,y:1000,raw:G('scale(1.1)',PRATO(K.GOLD))},{i:4,x:740,y:920,raw:G('scale(1.1)',PRATO(K.PINK))},{i:5,x:740,y:840,raw:G('scale(1.1)',PRATO(K.TEAL))},{i:4,x:740,y:620,q:'3º',size:170},GATO(5,'shock',920,1110,.45)],
+  kick:[3,4,5]}),
+cena("E Sagitário dormiu no sofá antes da meia-noite.",{dir:'R',bg:BG.quarto,
+  it:[TOPO('sagitario',1),{i:-1,x:540,y:920,raw:G('scale(1.25)',SOFA())},{i:5,x:820,y:560,ic:IC.clock(11),lb:'23h50',r:92}],
+  fx:(t,w)=>G('translate(470 860)',F(circ(0,0,60),'#F2C6A0')+Ln('M-30 -4Q-18 6 -6 -4M6 -4Q18 6 30 -4',K.INK,6)+F('M-62 -10Q-60 -70 0 -70Q60 -70 62 -10Q40 -40 0 -40Q-40 -40 -62 -10Z','#E8C36A'))+(t>=w(2)?TXO(600,760-((t-w(2))*50%80),'Zzz',80,K.LILAC,K.INK,10):''),
+  cam:c=>[[0,540,930,1.0],[c.w(0,2),540,880,1.05,.3]]}),
+cena("Qual desses é você?",{dir:'Z',bg:BG.palco,
+  it:[...SIX.map((id,k)=>({i:0,d:.06*k,x:[200,540,880,200,540,880][k],y:[620,620,620,900,900,900][k],sig:id,r:86,ls:32})),{i:2,x:540,y:380,q:1,size:200,rot:8,bob:1}],
+  fx:(t,w)=>PG(t,.05,540,1640,mascote('gato',{t,face:'smirk',s:.9}))}),
+comenteCena("Comenta o seu signo aí embaixo."),
+final("Curta e siga o Culpa do Meu Signo, e feliz Natal!",{iCurta:0,iSiga:2})];
+let cR=()=>99;
+start();
+</script></body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script src="../motor/comum_astral.js"></script>
+<script src="../motor/extras.js"></script>
+<script>
+// ===== Série "Carta da semana" (tarô) · Escolha uma carta para 2027 (25/12/2026) =====
+// Significados tradicionais: A Estrela (esperança, renovação), O Sol (alegria, brilho, ser visto), A Roda da Fortuna (virada, nova fase) — astrosofa.com, O Povo.
+GANCHO=['Escolhe uma carta:','RECADO PRO 2027'];
+const XS=[230,540,850];
+const SC=[
+cena("Escolhe uma carta: ela tem um recado pro seu 2027.",{gancho:1,bg:BG.ceu,
+  it:[...[1,2,3].map((n,k)=>({i:-1,x:XS[k],y:640,raw:G('scale(.95)',VERSO(n)),bob:.6})),CARTOM(4,540,1040,.85)],
+  fx:(t,w)=>t>=w(4)?sparkle(110,420,1.2,t)+sparkle(970,440,1,t,2,K.PINK):'',cam:c=>[[0,540,900,1.0]]}),
+cena("Um, dois ou três. Já escolheu?",{dir:'Z',bg:BG.ceu,
+  it:[...[1,2,3].map((n,k)=>({i:-1,x:XS[k],y:700,raw:t=>G(`scale(${(t>=cE([0,1,3][k])&&t<cE([0,1,3][k])+.45?1.08:.95).toFixed(2)})`,VERSO(n,t>=cE([0,1,3][k])&&t<cE([0,1,3][k])+.45))})),{i:5,x:540,y:1050,q:1,size:200}],
+  who:(t,w)=>(cE=w,''),kick:[0,1,3]}),
+cena("Carta um: a Estrela.",{dir:'R',bg:BG.palco,
+  it:[{i:1,x:200,y:460,q:'1',size:170},{i:3,x:540,y:820,raw:t=>mascote('carta',{t,nome:'A ESTRELA',ic:ESTRELA(),s:1.55})}],
+  fx:(t,w)=>t>=w(3)?burst(540,820,300,20,t,K.GOLD,36):'',kick:[3]}),
+cena("Esperança de volta e um recomeço que você nem esperava.",{dir:'L',bg:BG.ceuLua,
+  it:[{i:-1,x:250,y:820,raw:t=>mascote('carta',{t,nome:'A ESTRELA',ic:ESTRELA(),s:.9})},{i:0,x:720,y:560,pill:'esperança',size:62,fill:K.GOLD},{i:4,x:720,y:780,pill:'recomeço',size:62,fill:K.PINK},CARTOM(8,820,1060,.6)],
+  fx:(t,w)=>t>=w(0)?sparkle(560,420,1.2,t)+sparkle(940,700,.9,t,2,K.PINK)+sparkle(470,980,.8,t,3):''}),
+cena("Carta dois: o Sol.",{dir:'R',bg:BG.palco,
+  it:[{i:1,x:200,y:460,q:'2',size:170},{i:3,x:540,y:820,raw:t=>mascote('carta',{t,s:1.55})}],
+  fx:(t,w)=>t>=w(3)?burst(540,820,300,20,t,K.GOLD,36):'',kick:[3]}),
+cena("Ano de aparecer, ser visto e parar de se esconder.",{dir:'L',bg:BG.rosa,who:(t,w)=>gente(300,FY,1.05,{t,pose:'wave',face:'laugh',look:'e'}),
+  it:[{i:2,x:740,y:480,pill:'aparecer',size:58,fill:K.GOLD},{i:4,x:740,y:660,pill:'ser visto',size:58,fill:K.PINK},{i:6,x:760,y:900,raw:G('scale(1.4)',IC.ghost())},{i:9,x:760,y:900,raw:bigX(110),spin:-30},CARTOM(2,180,520,.45)],
+  fx:(t,w)=>t>=w(2)?F('M300 -200L120 900H480Z',K.GOLD,'opacity=".12"')+sparkle(560,760,1,t):'',shake:[9]}),
+cena("Carta três: a Roda da Fortuna.",{dir:'R',bg:BG.palco,
+  it:[{i:1,x:200,y:460,q:'3',size:170},{i:3,x:540,y:820,raw:t=>mascote('carta',{t,nome:'RODA DA FORTUNA',ic:G('scale(.9)',RODA(t)),s:1.55})}],
+  fx:(t,w)=>t>=w(3)?burst(540,820,300,20,t,K.GOLD,36):'',kick:[3]}),
+cena("Uma virada que muda o rumo da sua história.",{dir:'Z',bg:BG.ceuPlaneta,
+  it:[{i:-1,x:540,y:700,raw:t=>G('scale(1.9)',RODA(t,2.2))},{i:1,x:540,y:440,pill:'virada',size:62,fill:K.GOLD},{i:5,x:540,y:1010,pill:'novo rumo',size:58,fill:K.PINK},CARTOM(8,900,1080,.5)],
+  shake:[1]}),
+envieCena("Manda pra quem você quer ver feliz em 2027.",[G('scale(.9)',IC.heart()),'feliz em 2027',36],6,{look:'d'}),
+comenteNum("Comenta o número da carta que você escolheu.",[1,2,3]),
+final("Curta e siga o Culpa do Meu Signo: toda semana tem carta nova.",{iCurta:0,iSiga:2})];
+let cE=()=>99;
+start();
+</script></body></html>

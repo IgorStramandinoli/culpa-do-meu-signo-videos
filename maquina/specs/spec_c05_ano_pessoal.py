@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c05_ano_pessoal.html'
+OUT = '/home/claude/final_cms/c05_ano_pessoal_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c05_ano_pessoal.mp3'
+SPEED = 1.15
+MUSIC = 'focus'
+COVER_T = 2.7
+_T = ['Seu 2027 já tem um número, e você descobre em dez segundos.', 'Soma os algarismos do dia e do mês em que você nasceu.', 'Depois soma dois, zero, dois e sete.', 'Vinte e sete de março: dois, mais sete, mais três, doze.', 'Mais onze, vinte e três. Dois mais três: cinco.', 'Passou de nove? Soma de novo.', 'Agora pausa o vídeo e acha o seu número na tela.', 'Manda pro amigo que jura que o ano que vem vai ser diferente.', 'Comenta o seu número aí embaixo.', 'Curta e siga o Culpa do Meu Signo: tem signo, número e tarô todo dia.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c05_ano_pessoal'

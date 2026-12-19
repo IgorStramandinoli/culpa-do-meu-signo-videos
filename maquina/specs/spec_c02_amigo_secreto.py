@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c02_amigo_secreto.html'
+OUT = '/home/claude/final_cms/c02_amigo_secreto_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c02_amigo_secreto.mp3'
+SPEED = 1.15
+MUSIC = 'bright'
+COVER_T = 2.7
+_T = ['Todo amigo secreto tem esses cinco signos.', 'Áries descobriu quem tirou e contou pra todo mundo.', 'Touro ignorou o limite de cinquenta reais e pediu perfume importado.', 'Virgem mandou a lista com link, tamanho e cor.', 'Manda no grupo do amigo secreto e vê quem se entrega.', 'Sagitário esqueceu e comprou o presente no posto de gasolina.', 'E Peixes chorou lendo o cartãozinho.', 'Qual desses é você?', 'Comenta o seu signo aí embaixo.', 'Curta e siga o Culpa do Meu Signo: tem signo novo todo dia.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c02_amigo_secreto'

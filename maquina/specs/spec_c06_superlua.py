@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c06_superlua.html'
+OUT = '/home/claude/final_cms/c06_superlua_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c06_superlua.mp3'
+SPEED = 1.15
+MUSIC = 'warm'
+COVER_T = 2.7
+_T = ['Hoje tem Superlua em Câncer, a maior do ano.', 'E Câncer é o signo da casa e da família, bem na semana da ceia.', 'Três signos vão chorar no Natal.', 'Primeiro: Câncer, claro.', 'Chora no brinde, no abraço e na foto da família.', 'Segundo: Peixes.', 'Chora até com comercial de panetone.', 'Manda pra quem você já sabe que vai chorar amanhã.', 'Terceiro: Escorpião.', 'Diz que não chorou, mas foi três vezes ao banheiro.', 'Qual desses é você?', 'Comenta o signo aí embaixo.', 'Curta e siga o Culpa do Meu Signo: o céu da semana sempre aparece aqui.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c06_superlua'

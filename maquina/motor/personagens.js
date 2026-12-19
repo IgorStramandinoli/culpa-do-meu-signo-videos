@@ -38,8 +38,8 @@ function cartaTaro(o={}){const t=o.t||0;let s='';
   s+=limb('M-140 40Q-230 0 -240 -80',30,K.CREAM)+S(circ(-240,-84,26),K.CREAM)+limb('M140 40Q230 80 250 10',30,K.CREAM)+S(circ(252,6,26),K.CREAM);
   s+=limb('M-60 250L-70 330',30,K.CREAM)+limb('M60 250L70 330',30,K.CREAM)+S(ell(-80,336,40,18),K.PINK)+S(ell(80,336,40,18),K.PINK);
   s+=S(rrp(-160,-260,320,520,28),K.CREAM)+Ln(rrp(-136,-236,272,472,18),K.GOLD,8);
-  s+=G('translate(0 -150) scale(.7)',IC.sun())+F(star4(-90,-210,14,K.PINK),K.PINK)+F(star4(90,-210,14,K.PINK),K.PINK);
-  s+=TX(0,206,'O SOL',40,K.INK);
+  s+=G('translate(0 -150) scale(.7)',o.ic||IC.sun())+F(star4(-90,-210,14,K.PINK),K.PINK)+F(star4(90,-210,14,K.PINK),K.PINK);
+  s+=TX(0,206,o.nome||'O SOL',o.nome&&o.nome.length>10?32:40,K.INK);
   const bl=(t*1000)%3200<110;if(bl)s+=Ln('M-60 10H-24M24 10H60',K.INK,8);else s+=S(circ(-42,10,22),K.WHITE)+F(circ(-36,12,10),K.INK)+S(circ(42,10,22),K.WHITE)+F(circ(48,12,10),K.INK);
   s+=S('M-40 70Q0 120 40 70Z','#5A1E3A')+F(ell(-86,56,18,10),K.PINK,'opacity=".5"')+F(ell(86,56,18,10),K.PINK,'opacity=".5"');
   return `<g transform="rotate(${(Math.sin(t*1.8)*3).toFixed(2)})">${s}</g>`}
@@ -48,5 +48,5 @@ function cartaTaro(o={}){const t=o.t||0;let s='';
 function mascote(id,o={}){const t=o.t||0,f=o.face;const s=o.s||1;
   if(id==='gato')return G(`scale(${(.72*s).toFixed(3)})`,F(ell(0,-20,230,260),K.LILAC,'opacity=".22"')+gato({t,face:f||'smirk'}));
   if(id==='cartomante')return G(`scale(${(.55*s).toFixed(3)})`,cartomante({t}));
-  if(id==='carta')return G(`scale(${(.5*s).toFixed(3)})`,cartaTaro({t}));
+  if(id==='carta')return G(`scale(${(.5*s).toFixed(3)})`,cartaTaro({t,nome:o.nome,ic:o.ic}));
   return lua({t,face:f||'smirk',s:.95*s})}

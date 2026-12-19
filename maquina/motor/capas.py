@@ -2,6 +2,20 @@
 # l1 = linha pequena, l2 = palavra grande, tiradas do gancho do roteiro. cena/t = quadro de fundo da própria página.
 # draw (opcional) = expressão JS que desenha uma cena própria para a capa, com as peças do motor (t = tempo).
 CAPAS = {
+    'c08_carta_2027': dict(page='c08_carta_2027.html', cena=0, t=1.5, l1='Escolhe uma carta:', l2='RECADO 2027',
+        draw="ceu(t,{seed:21})+G('translate(230 560) rotate(-8)',VERSO(1))+G('translate(540 520)',VERSO(2,1))+G('translate(850 560) rotate(8)',VERSO(3))+G('translate(540 1590)',mascote('cartomante',{t:1,s:1.1}))"),
+    'c07_ceia_natal': dict(page='c07_ceia_natal.html', cena=0, t=1.5, l1='Os signos na', l2='CEIA DE NATAL',
+        draw="ceu(t,{seed:9,chao:1})+G('translate(540 640) scale(1.05)',MESA(1))+G('translate(170 360)',signo('leao',{r:85,label:false,t}))+G('translate(400 300)',signo('gemeos',{r:85,label:false,t}))+G('translate(680 300)',signo('libra',{r:85,label:false,t}))+G('translate(910 360)',signo('touro',{r:85,label:false,t}))+G('translate(540 1560)',mascote('gato',{t:1,face:'laugh',s:1.25}))"),
+    'c06_superlua': dict(page='c06_superlua.html', cena=0, t=1.5, l1='Hoje tem', l2='SUPERLUA',
+        draw="ceu(t,{seed:7})+burst(540,560,300,20,1,K.GOLD,36)+G('translate(540 560)',mascote('lua',{t:1,face:'wink',s:1.5}))+G('translate(540 1560)',signo('cancer',{r:150,label:false,t}))"),
+    'c05_ano_pessoal': dict(page='c05_ano_pessoal.html', cena=0, t=1.5, l1='Seu 2027 já tem', l2='UM NÚMERO',
+        draw="ceu(t,{seed:11})+G('translate(540 600)',TXO(0,0,'2027',260,K.GOLD,K.INK,20))+G('translate(250 360)',NUMCARD(5,'mudança',0))+G('translate(830 360)',NUMCARD(9,'fechar ciclo',0))+G('translate(540 1560)',mascote('gato',{t:1,face:'smirk',s:1.25}))"),
+    'c04_capricornio': dict(page='c04_capricornio.html', cena=0, t=1.5, l1='O Sol entrou em', l2='CAPRICÓRNIO',
+        draw="ceu(t,{seed:5,planet:{x:860,y:300,s:1}})+G('translate(330 470) scale(1.8)',IC.sun())+G('translate(640 620)',signo('capricornio',{r:170,label:false,t}))+G('translate(540 1580)',mascote('lua',{t:1,face:'wink',s:.8}))"),
+    'c03_fogem_ceia': dict(page='c03_fogem_ceia.html', cena=0, t=1.5, l1='3 signos que', l2='FOGEM DA CEIA',
+        draw="ceu(t,{seed:13,top:'#5A1E6E',mid:'#3A1352',bot:'#1E0A30'})+G('translate(540 640)',MESA(1))+G('translate(180 340)',TXO(0,0,'3',200,K.GOLD,K.INK,16))+G('translate(540 1540) scale(1.2)',CARRO())"),
+    'c02_amigo_secreto': dict(page='c02_amigo_secreto.html', cena=0, t=1.5, l1='Os signos no', l2='AMIGO SECRETO',
+        draw="ceu(t,{seed:3})+G('translate(540 600) scale(1.6)',PRES())+G('translate(170 380)',signo('aries',{r:88,label:false,t}))+G('translate(910 380)',signo('peixes',{r:88,label:false,t}))+G('translate(540 1560)',mascote('gato',{t:1,face:'laugh',s:1.3}))"),
     'c01_somem_conversa': dict(page='c01_somem_conversa.html', cena=9, t=2.6, l1='3 signos que', l2='SOMEM',
         draw="ceu(t,{seed:9,chao:1})+G('translate(230 560)',signo('gemeos',{r:130,label:false,t}))+G('translate(540 470)',signo('sagitario',{r:130,label:false,t}))+G('translate(850 560)',signo('aquario',{r:130,label:false,t}))+G('translate(540 1540)',mascote('gato',{t:1,face:'smirk',s:1.3}))+G('translate(170 1380) scale(1.3)',IC.ghost())"),
 }

@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script src="../motor/comum_astral.js"></script>
+<script src="../motor/extras.js"></script>
+<script>
+// ===== Série "Seu número" (numerologia) · Seu Ano Pessoal de 2027 (22/12/2026) =====
+// Cálculo tradicional do ano pessoal: dia + mês de nascimento + ano vigente, reduzido a um dígito (Band/Personare/Catraca Livre).
+GANCHO=['Seu 2027 já tem','UM NÚMERO'];
+const MEAN=[[1,'começo'],[2,'parceria'],[3,'se mostrar'],[4,'construir'],[5,'mudança'],[6,'família e amor'],[7,'olhar pra dentro'],[8,'conquista'],[9,'fechar ciclo']];
+const SC=[
+cena("Seu 2027 já tem um número, e você descobre em dez segundos.",{gancho:1,bg:BG.ceu,
+  it:[{i:-1,x:540,y:700,raw:TXO(0,0,'2027',220,K.GOLD,K.INK,18)},{i:5,x:540,y:900,q:'= ?',size:170,col:K.PINK},{i:10,x:200,y:1060,ic:IC.alarm(),lb:'10 s',r:86},GATO(3,'smirk',880,1070,.6)],
+  fx:(t,w)=>t>=w(5)?sparkle(250,560,1.2,t)+sparkle(860,620,1,t,2,K.PINK):'',cam:c=>[[0,540,900,1.0],[c.w(0,5),540,860,1.05,.3]]}),
+cena("Soma os algarismos do dia e do mês em que você nasceu.",{dir:'R',bg:BG.rosa,
+  it:[{i:-1,x:540,y:700,raw:(t,t0)=>CALEND('27','03',t,cT(4),cT(7))},{i:4,x:430,y:960,pill:'dia',size:54,fill:K.GOLD},{i:7,x:650,y:960,pill:'mês',size:54,fill:K.GOLD},GATO(10,'laugh',900,1090,.5)],
+  who:(t,w)=>(cT=w,''),cam:c=>[[0,540,900,1.0]]}),
+cena("Depois soma dois, zero, dois e sete.",{dir:'L',bg:BG.ceu,
+  it:[{i:2,x:200,y:720,q:'2',size:190},{i:3,x:380,y:720,q:'+0',size:170},{i:4,x:590,y:720,q:'+2',size:170},{i:6,x:800,y:720,q:'+7',size:170},{i:6,d:.4,x:540,y:960,q:'= 11',size:150,col:K.PINK},GATO(6,'smirk',900,1100,.45)],
+  kick:[2,3,4,6]}),
+cena("Vinte e sete de março: dois, mais sete, mais três, doze.",{dir:'R',bg:BG.rosa,
+  it:[{i:-1,x:540,y:420,raw:G('scale(.6)',CALEND('27','03',0))},{i:5,x:220,y:800,q:'2',size:170},{i:7,x:400,y:800,q:'+7',size:160},{i:9,x:600,y:800,q:'+3',size:160},{i:10,x:840,y:800,q:'=12',size:150,col:K.PINK}],
+  kick:[5,7,9,10]}),
+cena("Mais onze, vinte e três. Dois mais três: cinco.",{dir:'L',bg:BG.ceu,
+  it:[{i:1,x:540,y:520,q:'12 + 11',size:130},{i:4,x:540,y:700,q:'= 23',size:130,col:K.LILAC},{i:7,x:540,y:880,q:'2 + 3',size:120},{i:8,x:540,y:1060,q:'5',size:200,col:K.PINK},GATO(8,'laugh',890,1050,.5)],
+  fx:(t,w)=>t>=w(8)?burst(540,1000,140,14,t,K.GOLD,28):'',kick:[8],cam:c=>[[0,540,900,1.0],[c.w(0,7),540,960,1.04,.3]]}),
+cena("Passou de nove? Soma de novo.",{dir:'R',bg:BG.rosa,
+  it:[{i:2,x:540,y:560,pill:'passou de 9?',size:66,fill:K.CREAM},{i:3,x:540,y:820,q:'14 → 1 + 4',size:110},{i:5,x:540,y:1020,q:'= 5',size:130,col:K.PINK},GATO(5,'smirk',900,1110,.45)]}),
+cena("Agora pausa o vídeo e acha o seu número na tela.",{dir:'Z',bg:BG.ceu,hold:1.6,
+  it:[...MEAN.map(([n,l],k)=>({i:1,d:.06*k,x:[195,540,885][k%3],y:[420,660,900][Math.floor(k/3)],raw:NUMCARD(n,l,0)})),
+      {i:1,x:540,y:230,raw:S(rrp(-70,-60,140,120,30),K.PINK)+F('M-26 -32h18v64h-18zM10 -32h18v64h-18z',K.WHITE)}],
+  cam:c=>[[0,540,760,1.0]]}),
+envieCena("Manda pro amigo que jura que o ano que vem vai ser diferente.",[TXO(0,20,'2027',90,K.GOLD,K.INK,10),'"agora vai!"',36],4,{look:'b'}),
+comenteNum("Comenta o seu número aí embaixo.",[1,2,3,4,5,6,7,8,9]),
+final("Curta e siga o Culpa do Meu Signo: tem signo, número e tarô todo dia.",{iCurta:0,iSiga:2})];
+let cT=()=>99;
+start();
+</script></body></html>

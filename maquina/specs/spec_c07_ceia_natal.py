@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c07_ceia_natal.html'
+OUT = '/home/claude/final_cms/c07_ceia_natal_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c07_ceia_natal.mp3'
+SPEED = 1.15
+MUSIC = 'bright'
+COVER_T = 2.7
+_T = ['Os signos na ceia de Natal.', 'Leão chegou atrasado, mas de roupa nova.', 'Gêmeos contou a fofoca da família antes da sobremesa.', 'Virgem reorganizou a mesa que a tia montou.', 'Manda no grupo da família e vê quem se reconhece.', 'Libra não escolheu entre pernil e peru e comeu os dois.', 'Touro já está no terceiro prato.', 'E Sagitário dormiu no sofá antes da meia-noite.', 'Qual desses é você?', 'Comenta o seu signo aí embaixo.', 'Curta e siga o Culpa do Meu Signo, e feliz Natal!']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c07_ceia_natal'

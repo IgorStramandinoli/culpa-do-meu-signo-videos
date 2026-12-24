@@ -26,3 +26,7 @@ nada daqui usa arquivos, documentos, contas ou tarefas da pediatria.
 8. Suba `<slug>.mp4` na raiz e `capas/<slug>.jpg`. Servido em `https://igorstramandinoli.github.io/culpa-do-meu-signo-videos/<slug>.mp4`.
 
 Nunca suba áudio só de voz nem a amostra de referência da voz: o repositório é público.
+
+## Série "A carta do seu 2027" (12 signos, dezembro de 2026)
+Estilo próprio, em canvas: `serie_carta/carta.js` (cenas), `roteiros.py` (textos), `focos.py` (enquadramentos), `voz.py` (narração), `gera.py` (páginas), `montar_carta.py <slug>` (vídeo e capa).
+Cartas em `cartas/`: baralho de Pamela Colman Smith, escaneamento de 1909, domínio público. Não use a recoloração de 1971 (U.S. Games), que é protegida.

@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c10_sobra_ceia.html'
+OUT = '/home/claude/final_cms/c10_sobra_ceia_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c10_sobra_ceia.mp3'
+SPEED = 1.15
+MUSIC = 'bright'
+COVER_T = 2.7
+_T = ['Três signos que ainda estão comendo a sobra da ceia.', 'E chamam isso de almoço.', 'Terceiro lugar: Câncer.', 'Guardou tudo em vinte potes e mandou marmita pra família toda.', 'Segundo lugar: Gêmeos.', 'Misturou farofa, salpicão e pavê e chamou de receita nova.', 'Manda pra quem ainda vai almoçar pernil hoje.', 'E o campeão da sobra: Escorpião.', 'Escondeu o melhor pedaço do pernil atrás da alface.', 'Ninguém achou, e ele não vai contar.', 'Três, dois ou um: qual desses é você?', 'Comenta o número aí embaixo.', 'Curta e siga o Culpa do Meu Signo: tem signo novo todo dia.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c10_sobra_ceia'

@@ -1,0 +1,56 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script src="../motor/comum_astral.js"></script>
+<script src="../motor/extras.js"></script>
+<script>
+// ===== Série "A culpa é do signo" (ranking de 3, contagem até o campeão) · 3 signos que ainda estão comendo a sobra da ceia (26/12/2026) =====
+GANCHO=['3 signos que ainda','COMEM A SOBRA'];
+// peças desta página: pote com tampa, geladeira aberta, alface
+const POTE=(c=K.PINK,f=K.GOLD)=>S(rrp(-58,-30,116,62,12),K.CREAM)+F(rrp(-46,-18,92,38,8),f,'opacity=".75"')+S(rrp(-66,-46,132,22,10),c);
+const ALFACE=()=>S('M-90 30Q-120 -40 -60 -60Q-40 -110 0 -90Q40 -120 70 -70Q130 -50 90 30Z',K.GREEN)+Ln('M0 30V-70M-40 20L-20 -40M40 20L20 -40',K.TEAL2,7);
+const GELADEIRA=(potes=1)=>S(rrp(-190,-300,380,600,34),K.WHITE)+F(rrp(-160,-270,320,540,20),'#DCEBFF')
+  +Ln('M-160 -90H160M-160 90H160',K.LILAC,8)
+  +(potes?G('translate(-80 -130)',POTE(K.PINK))+G('translate(70 -130)',POTE(K.TEAL,K.CREAM))+G('translate(-70 50)',POTE(K.GOLD,K.PINK))+G('translate(80 40) scale(.8)',PERNIL())+G('translate(-60 220)',PUDIM())+G('translate(80 220) scale(.7)',PANETONE()):'')
+  +S('M190 -300L330 -250V250L190 300Z',K.CREAM)+S(rrp(250,-60,20,120,10),K.GREY);
+const PILHA=(t,w,i0)=>[[-130,120],[0,120],[130,120],[-65,50],[65,50],[0,-20]].map(([x,y],k)=>PG(t,w(i0)+.07*k,x,y,POTE([K.PINK,K.TEAL,K.GOLD,K.LILAC2,K.PINK,K.TEAL][k],[K.GOLD,K.CREAM,K.PINK,K.GOLD,K.CREAM,K.PINK][k]))).join('');
+const NUMB=(n)=>S(circ(0,0,54),K.GOLD)+TX(0,22,String(n),62,K.INK);
+const SC=[
+cena("Três signos que ainda estão comendo a sobra da ceia.",{gancho:1,bg:BG.palco,
+  it:[{i:-1,x:470,y:840,raw:G('scale(.95)',GELADEIRA(1))},{i:0,x:150,y:620,q:'3',size:200},GATO(6,'laugh',880,1110,.55)],
+  fx:(t,w)=>t>=w(8)?sparkle(300,620,1.1,t)+sparkle(700,1000,1,t,2,K.PINK):'',
+  cam:c=>[[0,540,940,1.0],[c.w(0,3),520,920,1.04,.3]]}),
+cena("E chamam isso de almoço.",{bg:BG.ceu,it:[{i:3,x:540,y:520,pill:'“almoço”',size:84,fill:K.CREAM},{i:1,x:540,y:820,raw:G('scale(1.5)',PRATO(K.GOLD))},{i:1,d:.1,x:540,y:770,raw:G('scale(.8)',PERNIL())},{i:4,x:250,y:820,ic:IC.clock(12),lb:'12h',r:90},GATO(4,'smirk',860,1080,.6)],
+  fx:(t,w)=>t>=w(4)?sparkle(800,640,1.2,t)+sparkle(320,1040,1,t,2,K.PINK):'',kick:[3]}),
+signoCena("Terceiro lugar: Câncer.",'cancer','3º',{iSig:2,lua:[880,1130,.55],luaFace:'laugh'}),
+cena("Guardou tudo em vinte potes e mandou marmita pra família toda.",{dir:'L',bg:BG.palco,who:(t,w)=>gente(250,FY,1.0,{t,pose:t>=w(6)?'wave':'smile',face:'smile',look:'a'}),
+  it:[TOPO('cancer'),{i:3,x:720,y:520,q:'20',size:150},{i:7,x:720,y:1040,pill:'marmita pra todos',size:44,fill:K.PINK}],
+  fx:(t,w)=>G('translate(720 780)',PILHA(t,w,4))+(t>=w(7)?PG(t,w(8),940,560,G('scale(.9)',IC.send())):''),
+  cam:c=>[[0,540,930,1.0],[c.w(0,4),600,880,1.05,.3]]}),
+signoCena("Segundo lugar: Gêmeos.",'gemeos','2º',{iSig:2,dir:'R',lua:[200,1140,.55],luaFace:'shock'}),
+cena("Misturou farofa, salpicão e pavê e chamou de receita nova.",{dir:'R',bg:BG.rosa,who:(t,w)=>gente(270,FY,1.0,{t,pose:t>=w(6)?'point':'stand',face:t>=w(6)?'smug':'smirk',look:'c'}),
+  it:[TOPO('gemeos'),{i:1,x:520,y:560,pill:'farofa',size:46,fill:K.GOLD},{i:2,x:830,y:500,pill:'salpicão',size:46,fill:K.CREAM},{i:4,x:700,y:680,pill:'pavê',size:46,fill:K.LILAC},
+      {i:-1,x:720,y:850,raw:G('scale(1.5)',PRATO('#C9A15A'))},{i:8,x:720,y:1050,pill:'receita nova!',size:52,fill:K.PINK},GATO(9,'shock',950,780,.42)],
+  fx:(t,w)=>t>=w(8)?burst(720,850,190,14,t,K.GOLD,30)+sparkle(520,760,1,t):'',
+  cam:c=>[[0,540,930,1.0],[c.w(0,8),600,880,1.05,.3]]}),
+envieCena("Manda pra quem ainda vai almoçar pernil hoje.",[G('scale(.8)',PERNIL()),'pernil de novo',34],6,{look:'b'}),
+signoCena("E o campeão da sobra: Escorpião.",'escorpiao','1º',{iSig:5,lua:[880,1140,.55],luaFace:'smirk'}),
+cena("Escondeu o melhor pedaço do pernil atrás da alface.",{dir:'L',bg:BG.rosa,who:(t,w)=>gente(230,FY,1.0,{t,pose:'chin',face:'smirk',look:'d'}),
+  it:[TOPO('escorpiao'),{i:-1,x:680,y:860,raw:G('scale(.85)',GELADEIRA(0))},{i:2,x:640,y:520,pill:'o melhor pedaço',size:44,fill:K.GOLD}],
+  fx:(t,w)=>{const k=t<w(6)?0:clamp((t-w(6))/.5);return PG(t,w(3),640-k*20,780+k*150,G('scale(.9)',PERNIL()))+PG(t,w(8),640,960,G('scale(1.1)',ALFACE()))+(t>=w(8)+.3?TXO(860,700,'shhh',60,K.LILAC,K.INK,10):'')},
+  cam:c=>[[0,540,930,1.0],[c.w(0,5),600,880,1.05,.3]]}),
+cena("Ninguém achou, e ele não vai contar.",{dir:'R',bg:BG.palco,who:(t,w)=>gente(300,FY,1.0,{t,pose:'shrug',face:'worry',look:'e'}),
+  it:[{i:0,x:330,y:520,raw:bubble(400,160,TX(0,-6,'cadê o',46,K.INK)+TX(0,46,'pernil?',46,K.PINK),'bl'),rot:-3},{i:3,x:790,y:820,sig:'escorpiao',r:130,ls:34},{i:4,x:790,y:560,pill:'segredo',size:50,fill:K.PINK},GATO(5,'laugh',890,1110,.45)],
+  fx:(t,w)=>t>=w(4)?sparkle(640,700,1.1,t)+sparkle(950,960,.9,t,2,K.GOLD):'',
+  cam:c=>[[0,540,930,1.0],[c.w(0,3),580,880,1.05,.3]]}),
+cena("Três, dois ou um: qual desses é você?",{dir:'Z',bg:BG.palco,
+  it:[{i:0,x:230,y:900,sig:'cancer',r:120,ls:40},{i:1,x:540,y:900,sig:'gemeos',r:120,ls:40},{i:3,x:850,y:900,sig:'escorpiao',r:120,ls:40},
+      {i:0,x:230,y:720,raw:NUMB(3)},{i:1,x:540,y:720,raw:NUMB(2)},{i:3,x:850,y:720,raw:NUMB(1)},{i:5,x:540,y:470,q:1,size:220,rot:8,bob:1}],
+  fx:(t,w)=>PG(t,.05,540,1640,mascote('gato',{t,face:'smirk',s:.9}))}),
+comenteNum("Comenta o número aí embaixo.",[3,2,1,3,2,1]),
+final("Curta e siga o Culpa do Meu Signo: tem signo novo todo dia.",{iCurta:0,iSiga:2})];
+start();
+</script></body></html>

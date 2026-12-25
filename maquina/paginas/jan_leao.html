@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf');font-weight:200 800}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf');font-weight:100 1000}
+@font-face{font-family:Cav;src:url('../fontes/Caveat-700.woff2');font-weight:700}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script>
+// Série "Os 3 dias do seu mês" · Janeiro 2027 · Leão
+const V={"id": "leao", "nome": "Leão", "tags": [["casa do par", "pergunta do outro", "e escuta!"], ["romance x carteira", "flor do quintal"], ["é no seu signo", "pode aparecer"]]};
+const MES={"nome": "Janeiro", "ano": 2027, "inicio": 5, "dias": 31, "d": [13, 16, 28]};
+const SC=[
+ {
+  "caps": [
+   "Leão, três dias de janeiro com o holofote em você."
+  ]
+ },
+ {
+  "caps": [
+   "Um pra ir, um pra segurar e um de sorte."
+  ]
+ },
+ {
+  "caps": [
+   "Dia 13, Mercúrio entra em Aquário."
+  ]
+ },
+ {
+  "caps": [
+   "Cai na sua casa do par e das parcerias."
+  ]
+ },
+ {
+  "caps": [
+   "Pergunta como foi o dia do outro. E escuta."
+  ]
+ },
+ {
+  "caps": [
+   "Dia 16, Vênus briga com Marte."
+  ]
+ },
+ {
+  "caps": [
+   "O romance pede presente caro e a carteira faz careta. Leva flor do quintal."
+  ]
+ },
+ {
+  "caps": [
+   "Dia 28 é dia de sorte: Vênus e Júpiter se entendem."
+  ]
+ },
+ {
+  "caps": [
+   "É no seu signo: Júpiter está em Leão, então pode aparecer."
+  ]
+ },
+ {
+  "caps": [
+   "Salva e manda pro leonino que já está escolhendo a foto."
+  ]
+ },
+ {
+  "caps": [
+   "Comenta o dia que você já vai marcar."
+  ]
+ },
+ {
+  "caps": [
+   "Siga o Culpa do Meu Signo: tem calendário pra todo signo."
+  ],
+  "hold": 1.0
+ }
+];
+</script>
+<script src="../serie_calendario/calendario.js"></script>
+<script>iniciar();</script></body></html>

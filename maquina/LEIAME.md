@@ -30,3 +30,7 @@ Nunca suba áudio só de voz nem a amostra de referência da voz: o repositório
 ## Série "A carta do seu 2027" (12 signos, dezembro de 2026)
 Estilo próprio, em canvas: `serie_carta/carta.js` (cenas), `roteiros.py` (textos), `focos.py` (enquadramentos), `voz.py` (narração), `gera.py` (páginas), `montar_carta.py <slug>` (vídeo e capa).
 Cartas em `cartas/`: baralho de Pamela Colman Smith, escaneamento de 1909, domínio público. Não use a recoloração de 1971 (U.S. Games), que é protegida.
+
+## Série "Os 3 dias do seu mês" (12 signos por mês, desde janeiro de 2027)
+Calendário do mês com três dias: Vai, Segura e Sorte. Em `serie_calendario/`: `roteiros.py` (mês, datas, textos), `calendario.js` (cenas), `voz.py`, `gera.py` (páginas), `fotos.py` (conferência), `montar_calendario.py <slug>` (vídeo e capa), `blocos.py` (bloco do doc e legenda).
+Mês novo: calcule o céu com `pyswisseph` (ingressos, luas e aspectos, horário de Brasília), escolha um dia favorável, um tenso e um de sorte, e conte a casa de cada signo por signo inteiro. Troque `MES` (primeiro dia da semana, nº de dias, datas), os textos e, em `calendario.js`, os planetas de cada data. Publique antes da primeira data do mês.

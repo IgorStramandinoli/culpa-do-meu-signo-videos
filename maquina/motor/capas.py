@@ -2,6 +2,8 @@
 # l1 = linha pequena, l2 = palavra grande, tiradas do gancho do roteiro. cena/t = quadro de fundo da própria página.
 # draw (opcional) = expressão JS que desenha uma cena própria para a capa, com as peças do motor (t = tempo).
 CAPAS = {
+    'c23_ceia_parte2': dict(page='c23_ceia_parte2.html', cena=0, t=1.5, l1='Faltou o seu signo?', l2='CEIA: PARTE 2',
+        draw="ceu(t,{seed:13,top:'#7A1E4E',mid:'#3A1352',bot:'#1E0A30'})+G('translate(540 690) scale(2.5)',PRATO(K.CREAM))+G('translate(540 600) scale(1.45)',PERU())+G('translate(270 660) scale(.9)',TACAS())+G('translate(820 660) scale(.9)',TACAS())+['aries','cancer','escorpiao','capricornio','aquario','peixes'].map((id,k)=>G(`translate(${[130,290,455,625,790,950][k]} ${[420,330,290,290,330,420][k]})`,signo(id,{r:74,label:false,t}))).join('')+G('translate(540 1560)',mascote('gato',{t:1,face:'smirk',s:1.25}))"),
     'c10_sobra_ceia': dict(page='c10_sobra_ceia.html', cena=0, t=1.5, l1='3 signos que ainda', l2='COMEM A SOBRA',
         draw="ceu(t,{seed:19,top:'#1E3A6E',mid:'#23124A',bot:'#140A2E'})+G('translate(470 600) scale(1.05)',GELADEIRA(1))+G('translate(170 330)',TXO(0,0,'3',200,K.GOLD,K.INK,16))+G('translate(250 1580) scale(1.1)',POTE(K.PINK))+G('translate(250 1478) scale(1.1)',POTE(K.TEAL,K.CREAM))+G('translate(830 1560)',mascote('gato',{t:1,face:'laugh',s:1.2}))"),
     'c09_natal_signos': dict(page='c09_natal_signos.html', cena=0, t=1.5, l1='Como cada signo', l2='VÊ O NATAL',

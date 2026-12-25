@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script src="../motor/comum_astral.js"></script>
+<script src="../motor/extras.js"></script>
+<script>
+// ===== Série "Os signos em situação" · Os signos na ceia de Natal, parte 2 (25/12/2026, almoço) =====
+GANCHO=['Faltou o seu signo?','CEIA: PARTE 2'];
+const SIX=['aries','cancer','escorpiao','capricornio','aquario','peixes'];
+const ARVORE=(t=0)=>{const bl=['#FF4F8B','#FFC93C','#7FB6FF','#B9A6FF'];let s=S(rrp(-30,150,60,70,8),K.WOOD)
+  +S('M0 -40L-190 170H190Z',K.GREEN)+S('M0 -150L-150 40H150Z',K.GREEN)+S('M0 -250L-110 -80H110Z',K.GREEN);
+  [[-90,130],[60,110],[-20,60],[90,10],[-70,-10],[20,-80],[-40,-140],[50,-170]].forEach(([x,y],i)=>{const on=Math.sin(t*5+i*1.7)>-.3;s+=S(circ(x,y,17),on?bl[i%4]:K.GREY)});
+  return s+F(star4(0,-270,46,K.GOLD),K.GOLD)+Ln(star4(0,-270,46,K.GOLD),K.INK,5)};
+const RABANADA=()=>S(rrp(-70,-34,140,68,30),'#D98A3D')+F(rrp(-50,-20,100,38,18),'#F2C27A')+F(circ(-24,-6,5),K.WHITE)+F(circ(8,4,5),K.WHITE)+F(circ(30,-8,5),K.WHITE);
+const CALC=()=>S(rrp(-120,-170,240,340,26),'#2A2340')+F(rrp(-94,-142,188,76,10),'#BFE8C9')+TX(84,-88,'÷ 14',50,K.INK,'end')+[0,1,2].map(r=>[0,1,2].map(c=>F(rrp(-94+c*66,-40+r*64,54,50,10),c===2?K.GOLD:K.LILAC)).join('')).join('');
+const LASANHA=()=>S(rrp(-150,-80,300,150,20),K.CREAM)+['#F2B24A','#C2452D','#F7DFA0','#C2452D','#F2B24A'].map((c,k)=>F(rrp(-128,-62+k*23,256,22,8),c)).join('')+F(circ(-60,-60,10),K.GREEN)+F(circ(40,-62,10),K.GREEN);
+const SC=[
+cena("Faltou o seu signo na ceia? Chegou a parte dois.",{gancho:1,bg:BG.rosa,
+  it:[{i:-1,x:540,y:1000,raw:t=>G('scale(1.15)',MESA(t))},...SIX.map((id,k)=>({i:-1,at:.05*k,x:[170,400,680,910,260,820][k],y:[560,490,490,560,760,760][k],sig:id,r:78,label:false})),{i:8,x:540,y:700,q:'2',size:230}],
+  fx:(t,w)=>t>=w(8)?sparkle(400,640,1.2,t)+sparkle(690,780,1,t,2,K.PINK):'',cam:c=>[[0,540,940,1.0],[c.w(0,8),540,900,1.05,.3]]}),
+cena("Áries atacou o peru antes do brinde.",{dir:'L',bg:BG.ceu,who:(t,w)=>gente(270,FY,1.05,{t,pose:'point',face:'laugh',look:'c'}),
+  it:[TOPO('aries'),{i:1,x:740,y:930,raw:G('scale(1.5)',PERU())},{i:6,x:760,y:620,raw:G('scale(1.1)',TACAS())},{i:6,d:.25,x:930,y:540,no:42},GATO(4,'shock',930,1110,.42)],
+  shake:[1],fx:(t,w)=>t>=w(1)&&t<w(1)+.6?burst(740,930,210,14,t,K.GOLD,34):'',cam:c=>[[0,540,930,1.0],[c.w(0,1),600,890,1.06,.25]]}),
+cena("Câncer não deixou ninguém levantar sem repetir o prato.",{dir:'R',bg:BG.palco,who:(t,w)=>gente(270,FY,1.0,{t,pose:'wave',face:'smile',look:'a'}),
+  it:[TOPO('cancer'),{i:3,x:720,y:560,raw:bubble(440,170,TX(0,-6,'só mais um',48,K.INK)+TX(0,48,'pouquinho!',48,K.PINK),'bl'),rot:-3},{i:6,x:740,y:980,raw:G('scale(1.3)',PRATO(K.GOLD))},{i:6,d:.15,x:740,y:930,raw:G('scale(.7)',PERNIL())},{i:8,x:740,y:800,pill:'2º prato',size:50,fill:K.PINK}],
+  cam:c=>[[0,540,930,1.0],[c.w(0,6),600,880,1.05,.3]]}),
+cena("Escorpião viu quem pegou a última rabanada, e não vai esquecer.",{dir:'L',bg:BG.rosa,who:(t,w)=>gente(260,FY,1.0,{t,pose:'arms',face:'smug',look:'d'}),
+  it:[TOPO('escorpiao'),{i:-1,x:720,y:960,raw:G('scale(1.6)',PRATO(K.CREAM))},{i:5,x:720,y:640,pill:'última rabanada',size:46,fill:K.GOLD},{i:9,x:720,y:800,pill:'anotado.',size:54,fill:K.PINK}],
+  fx:(t,w)=>{const k=clamp((t-w(6)-.25)/.45);return k<1?G(`translate(${720+k*520} ${925-k*160}) rotate(${k*30}) scale(1.2)`,RABANADA()):''},
+  cam:c=>[[0,540,930,1.0],[c.w(0,8),470,840,1.08,.3]]}),
+envieCena("Manda pra quem reclamou que faltou o signo dele.",[G('scale(.62)',IC.comment()),'“cadê o meu?”',38],3,{look:'e'}),
+cena("Capricórnio levou calculadora pra dividir a conta do peru.",{dir:'R',bg:BG.ceu,who:(t,w)=>gente(240,FY,1.0,{t,pose:'chin',face:'think',look:'b'}),
+  it:[TOPO('capricornio'),{i:2,x:620,y:720,raw:G('scale(1.05)',CALC()),rot:-5},{i:8,x:860,y:1010,raw:G('scale(.95)',PERU())},{i:6,x:880,y:640,pill:'a conta',size:46,fill:K.GOLD}],
+  cam:c=>[[0,540,930,1.0],[c.w(0,2),600,860,1.05,.3]]}),
+cena("Aquário trocou o peru por lasanha e ainda defendeu a ideia.",{dir:'L',bg:BG.palco,who:(t,w)=>gente(250,FY,1.0,{t,pose:t>=w(8)?'point':'shrug',face:t>=w(8)?'smug':'smile',look:'c'}),
+  it:[TOPO('aquario'),{i:3,x:560,y:570,raw:G('scale(.75)',PERU())},{i:4,x:560,y:570,no:54},{i:5,x:740,y:930,raw:G('scale(1.15)',LASANHA())},{i:8,x:760,y:690,pill:'confia em mim',size:46,fill:K.TEAL,col:K.WHITE},GATO(9,'shock',940,1110,.42)],
+  cam:c=>[[0,540,930,1.0],[c.w(0,5),600,880,1.05,.3]]}),
+cena("E Peixes se perdeu olhando o pisca-pisca e ficou sem sobremesa.",{dir:'R',bg:t=>quarto(t,{cama:false}),who:(t,w)=>gente(230,FY,1.0,{t,pose:t>=w(9)?'shock':'stand',face:t>=w(9)?'shock':'smile',look:'e'}),
+  it:[TOPO('peixes',1),{i:-1,x:720,y:760,raw:t=>G('scale(1.05)',ARVORE(t*2))},{i:10,x:560,y:1060,raw:G('scale(1.1)',PRATO(K.CREAM))},{i:10,d:.2,x:800,y:1070,pill:'acabou',size:46,fill:K.PINK}],
+  fx:(t,w)=>t>=w(6)?sparkle(560,640,1.2,t)+sparkle(890,700,1,t,2,K.PINK)+sparkle(720,480,1,t,1):'',
+  cam:c=>[[0,540,930,1.0],[c.w(0,6),620,840,1.06,.3],[c.w(0,9),540,930,1.0,.25]]}),
+cena("Qual desses é você?",{dir:'Z',bg:BG.palco,
+  it:[...SIX.map((id,k)=>({i:0,d:.06*k,x:[200,540,880,200,540,880][k],y:[620,620,620,900,900,900][k],sig:id,r:86,ls:32})),{i:2,x:540,y:380,q:1,size:200,rot:8,bob:1}],
+  fx:(t,w)=>PG(t,.05,540,1640,mascote('gato',{t,face:'smirk',s:.9}))}),
+comenteCena("Comenta o seu signo aí embaixo."),
+final("Curta e siga o Culpa do Meu Signo, e bom almoço de Natal!",{iCurta:0,iSiga:2})];
+start();
+</script></body></html>

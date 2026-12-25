@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c23_ceia_parte2.html'
+OUT = '/home/claude/final_cms/c23_ceia_parte2_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c23_ceia_parte2.mp3'
+SPEED = 1.15
+MUSIC = 'bright'
+COVER_T = 2.7
+_T = ['Faltou o seu signo na ceia? Chegou a parte dois.', 'Áries atacou o peru antes do brinde.', 'Câncer não deixou ninguém levantar sem repetir o prato.', 'Escorpião viu quem pegou a última rabanada, e não vai esquecer.', 'Manda pra quem reclamou que faltou o signo dele.', 'Capricórnio levou calculadora pra dividir a conta do peru.', 'Aquário trocou o peru por lasanha e ainda defendeu a ideia.', 'E Peixes se perdeu olhando o pisca-pisca e ficou sem sobremesa.', 'Qual desses é você?', 'Comenta o seu signo aí embaixo.', 'Curta e siga o Culpa do Meu Signo, e bom almoço de Natal!']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c23_ceia_parte2'

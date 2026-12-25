@@ -1,0 +1,80 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bric;src:url('../fontes/Bricolage.ttf')}
+@font-face{font-family:DMS;src:url('../fontes/DMSans.ttf')}
+body{margin:0;background:#000}</style></head><body>
+<script src="../motor/motor_astral.js"></script>
+<script src="../motor/personagens.js"></script>
+<script src="../motor/comum_astral.js"></script>
+<script src="../motor/extras.js"></script>
+<script>
+// ===== Série "Os signos em situação" · A cor do seu signo pra começar 2027 (01/01/2027, post extra pedido pelo Igor) =====
+GANCHO=['A cor do seu signo','PRA COMEÇAR 2027'];
+const DOZE=['aries','touro','gemeos','cancer','leao','virgem','libra','escorpiao','sagitario','capricornio','aquario','peixes'];
+const COR={aries:'#E8323C',touro:'#2FAE5A',gemeos:'#FFD93B',cancer:'#C5CEDB',leao:'#E3A51F',virgem:'#0B8A6A',libra:'#FF86B8',escorpiao:'#8A1C3B',sagitario:'#7432C9',capricornio:'#A06A2C',aquario:'#2F7BE8',peixes:'#C6A8F7'};
+const CLARAS=['gemeos','cancer','leao','libra','peixes'];
+// ---- peças só deste vídeo ----
+const CAMISA=(c)=>S('M-60 -80L-130 -40L-100 30L-70 14V100H70V14L100 30L130 -40L60 -80Q0 -40 -60 -80Z',c);
+const NOTA=()=>S(rrp(-130,-66,260,132,14),'#7BD69A')+Ln(rrp(-112,-48,224,96,8),K.GREEN,6)+S(circ(0,0,36),K.CREAM)+TX(0,17,'$',50,'#1F7A45');
+const GELA=()=>S(rrp(-120,-190,240,390,26),K.WHITE)+Ln('M-120 -60H120',K.INK,6)+S(rrp(-96,-140,14,56,7),K.GREY)+S(rrp(-96,-30,14,90,7),K.GREY)+G('translate(30 70) scale(.62)',IC.heart());
+const LAMP=(c=K.GOLD)=>S('M-30 40Q-62 10 -54 -26Q-40 -72 0 -72Q40 -72 54 -26Q62 10 30 40Z',c)+S(rrp(-28,40,56,34,8),K.GREY)+Ln('M-14 34V-6L0 8L14 -6V34',K.INK,5);
+const ESCUDO=()=>S('M0 -130Q60 -96 120 -100Q124 60 0 134Q-124 60 -120 -100Q-60 -96 0 -130Z',COR.cancer)+G('translate(0 4) scale(1.05)',IC.heart());
+const FOGOS=(t,t0)=>[[600,470,K.GOLD],[930,590,K.PINK],[790,380,K.LILAC]].map(([x,y,c],i)=>{const u=((t-t0)*.9+i*.33)%1;return t<t0?'':`<g opacity="${(1-u).toFixed(2)}">${burst(x,y,20+90*u,14,0,c,44)}</g>`}).join('');
+const POLA=(t,i)=>S(rrp(-88,-104,176,208,10),K.WHITE)+F(rrp(-72,-88,144,136,6),[K.PINK,K.TEAL,K.LILAC2][i])+G(`translate(0 40) scale(${i===1?-.17:.17} .17) translate(0 520)`,F(circ(0,-770,80),LOOKS.c.skin)+F('M-104 -540Q-104 -660 0 -660Q104 -660 104 -540Z',COR.leao))+G('translate(0 -74) scale(.24)',IC.crown());
+const FERRO=()=>S('M-140 50Q-130 -40 -20 -50H110L140 50Z',COR.virgem)+S(rrp(-150,46,300,26,10),K.WHITE)+Ln('M-50 -52Q-40 -110 30 -110H80Q104 -108 96 -54',K.INK,30)+Ln('M-50 -52Q-40 -110 30 -110H80Q104 -108 96 -54',K.CREAM,18);
+const CADERNO=(t,t0)=>S(rrp(-160,-190,320,380,20),K.CREAM)+F(rrp(-160,-190,320,76,20),COR.escorpiao)+TX(0,-138,'NÃO PERDOEI',38,K.WHITE)+[0,1,2,3].map(i=>Ln(`M-100 ${-70+i*64}H${[90,50,110,70][i]}`,K.GREY,14)+Ln(`M-140 ${-80+i*64}l18 18m0 -18l-18 18`,K.PINK,7)).join('');
+const NUVEM=(c=K.WHITE)=>S('M-150 50Q-200 40 -180 -10Q-160 -50 -110 -40Q-90 -110 -10 -100Q50 -94 66 -50Q130 -64 146 -10Q160 44 110 50Z',c);
+const ALVO=()=>S(circ(0,0,120),K.WHITE)+F(circ(0,0,92),K.PINK)+F(circ(0,0,62),K.WHITE)+F(circ(0,0,32),K.PINK)+Ln('M4 -4L120 -120',K.INK,16)+Ln('M4 -4L120 -120',K.GOLD,8)+S('M100 -100L110 -150L150 -160L160 -120L120 -110Z',K.GOLD);
+const MASCARA=()=>S('M-120 -40Q-60 -70 0 -30Q60 -70 120 -40Q130 50 60 50Q20 46 0 14Q-20 46 -60 50Q-130 50 -120 -40Z',K.LILAC2)+F(ell(-58,0,28,17),K.INK)+F(ell(58,0,28,17),K.INK)+S('M-90 -54Q-130 -130 -80 -160Q-50 -120 -60 -60Z',K.PINK)+S('M90 -54Q130 -130 80 -160Q50 -120 60 -60Z',K.TEAL);
+// pessoa de branco que troca para a cor do signo quando a cor é falada, com um círculo da cor abrindo atrás
+const PX=275;
+function troca(t,w,id,iCor,o){const t0=w(iCor),on=t>=t0,c=COR[id];const k=on?back((t-t0)/.35):0;
+  return S(circ(PX,1010,330),'#3A2470')+(on?F(circ(PX,1010,330*k),K.CREAM)+Ln(circ(PX,1010,330*k),c,26):'')+(on&&t<t0+.55?burst(PX,1010,350+(t-t0)*200,20,t,c,60):'')
+    +gente(PX,FY,1.05,Object.assign({t,lk:{shirt:on?c:K.WHITE,pants:'#F1ECFA'}},o))}
+const cor=(cap,id,nome,iCor,o)=>cena(cap,{dir:o.dir,bg:o.bg||BG.ceu,who:(t,w)=>troca(t,w,id,iCor,o.p(t,w)),
+  it:[TOPO(id),{i:iCor,x:o.nx||755,y:500,pill:nome,size:o.ns||70,fill:COR[id],col:CLARAS.includes(id)?K.INK:K.WHITE},...o.it],
+  fx:o.fx,kick:[iCor],shake:o.shake,cam:c=>[[0,540,930,1.0],[c.w(0,iCor+1),545,910,1.035,.3]]});
+const SC=[
+cena("Passou a virada com a cor errada? Hoje ainda dá tempo.",{gancho:1,bg:BG.palco,
+  who:(t,w)=>gente(540,FY,1.1,{t,pose:t>=w(7)?'wave':'shock',face:t>=w(7)?'laugh':'shock',look:'a',lk:{shirt:K.WHITE,pants:'#F1ECFA'}}),
+  it:[...DOZE.map((id,k)=>({i:-1,x:k%2?900+(k%4===1?40:-50):180+(k%4===0?-40:50),y:560+Math.floor(k/2)*118,raw:G('scale(.58)',CAMISA(COR[id])),rot:k%2?8:-8})),{i:6,x:540,y:1090,pill:'ainda dá tempo',size:60,fill:K.GOLD}],
+  fx:(t,w)=>FOGOS(t,-1),shake:[5],cam:c=>[[0,540,940,1.0],[c.w(0,7),540,900,1.05,.3]]}),
+cena("Essa é a cor do seu signo pra começar 2027.",{dir:'Z',bg:BG.ceu,
+  it:[...DOZE.map((id,k)=>({i:-1,at:.05*k,x:[160,413,667,920][k%4],y:[600,820,1040][Math.floor(k/4)],raw:t=>signo(id,{r:86,label:false,t,fill:t>=.35+.07*k?COR[id]:K.WHITE}),bob:1})),{i:7,x:540,y:380,raw:TXO(0,0,'2027',170,K.GOLD,K.INK,16)},GATO(1,'smirk',540,1640,.62)],
+  cam:c=>[[0,540,930,1.0],[c.w(0,6),540,900,1.05,.3]]}),
+cor("Áries vai de vermelho: coragem ele já tem, falta só um plano.",'aries','vermelho',3,{dir:'L',bg:BG.palco,p:(t,w)=>({look:'b',pose:t>=w(8)?'shrug':'point',face:t>=w(8)?'worry':'smug'}),
+  it:[{i:4,x:760,y:780,ic:IC.fire(),lb:'coragem',r:112},{i:11,x:760,y:1090,raw:S(rrp(-190,-62,380,124,20),K.CREAM)+TX(0,18,'plano: ???',58,K.PINK2)},GATO(11,'laugh',920,1640,.5)],shake:[11]}),
+cor("Touro vai de verde: dinheiro entrando e geladeira cheia.",'touro','verde',3,{dir:'R',bg:BG.rosa,p:(t,w)=>({look:'e',pose:t>=w(7)?'wave':'stand',face:t>=w(7)?'laugh':'smile'}),
+  it:[{i:4,x:660,y:720,raw:G('rotate(-10)',NOTA())},{i:4,d:.12,x:870,y:760,raw:G('rotate(9)',NOTA())},{i:7,x:840,y:1030,raw:G('scale(.82)',GELA())},{i:8,x:640,y:1080,raw:G('scale(.62)',PUDIM())},{i:8,d:.1,x:645,y:940,raw:G('scale(.55)',PERNIL())}]}),
+cor("Gêmeos vai de amarelo: dez ideias novas, e talvez ele termine uma.",'gemeos','amarelo',3,{dir:'L',p:(t,w)=>({look:'c',pose:t>=w(8)?'shrug':'point',face:t>=w(8)?'worry':'laugh'}),
+  it:[...[...Array(10).keys()].map(k=>({i:4,d:.05*k,x:590+(k%4)*110+(k>7?110:0),y:690+Math.floor(k/4)*170,raw:(t)=>G('scale(.78)',LAMP(K.GOLD))})),{i:11,x:810,y:1090,ok:44},{i:10,x:640,y:1155,pill:'1 de 10',size:46,fill:K.WHITE},GATO(8,'smirk',920,1640,.5)]}),
+cor("Câncer vai de prata: proteção pra quem já chorou nos fogos.",'cancer','prata',3,{dir:'R',bg:BG.palco,p:(t,w)=>({look:'d',pose:'stand',face:t>=w(8)?'worry':'smile'}),
+  it:[{i:4,x:765,y:880,raw:G('scale(1.15)',ESCUDO())},{i:4,d:.12,x:765,y:1105,pill:'proteção',size:52,fill:K.WHITE},GATO(8,'shock',920,1640,.5)],
+  fx:(t,w)=>FOGOS(t,w(9))+CHORA(t,w(8),PX)}),
+cor("Leão vai de dourado: sucesso, brilho e foto de todos os ângulos.",'leao','dourado',3,{dir:'L',bg:BG.rosa,p:(t,w)=>({look:'c',pose:t>=w(7)?'wave':'arms',face:'smug'}),
+  it:[{i:4,x:760,y:760,raw:G('scale(1.25)',IC.crown())},...[0,1,2].map(k=>({i:[7,9,11][k],x:600+k*160,y:1010+(k===1?-20:20),raw:t=>POLA(t,k),rot:[-9,3,10][k]}))],
+  fx:(t,w)=>t>=w(5)?sparkle(600,700,1.3,t)+sparkle(930,680,1.2,t,2,K.PINK)+sparkle(110,700,1.2,t,3):''}),
+cor("Virgem vai de verde esmeralda: equilíbrio e roupa passada duas vezes.",'virgem','verde esmeralda',3,{dir:'R',ns:52,nx:745,p:(t,w)=>({look:'a',pose:t>=w(8)?'arms':'chin',face:t>=w(8)?'smug':'think'}),
+  it:[{i:7,x:760,y:800,raw:G('scale(1.25)',CAMISA(COR.virgem))},{i:8,x:740,y:1040,raw:(t,t0)=>G(`translate(${(Math.sin((t-t0)*7)*50).toFixed(1)} 0) scale(.95)`,FERRO())},{i:9,x:950,y:700,q:'2x',size:100},GATO(9,'shock',920,1640,.5)]}),
+cena("Manda pra quem foi de branco de novo.",{dir:'L',bg:BG.ceu,who:(t,w)=>gente(300,FY,1,{t,pose:'wave',face:'smile',look:'b'}),
+  it:[{i:0,x:760,y:540,ic:IC.send(),lb:'manda',r:110},{i:5,x:760,y:930,raw:()=>card(400,330,G('translate(0 -34) scale(.94)',CAMISA(K.WHITE))+G('translate(0 112)',pill('de branco de novo',34)))}],
+  fx:(t,w)=>t>=w(5)?G('translate(910 790)',check(38)):''}),
+cor("Libra vai de rosa: amor, depois de trocar de look cinco vezes.",'libra','rosa',3,{dir:'L',bg:BG.palco,p:(t,w)=>({look:'a',pose:t>=w(7)?'chin':'stand',face:t>=w(7)?'think':'smile'}),
+  it:[{i:4,x:760,y:710,ic:IC.heart(),lb:'amor',r:96},...[0,1,2,3,4].map(k=>({i:7,d:.13*k,x:545+k*92,y:1000+(k%2)*70,raw:G('scale(.62)',CAMISA([K.TEAL,K.GOLD,K.WHITE,K.LILAC2,COR.libra][k]))})),{i:10,x:940,y:880,q:'5x',size:100},GATO(10,'laugh',920,1640,.5)]}),
+cor("Escorpião vai de vinho: renovação, mas sem perdoar ninguém.",'escorpiao','vinho',3,{dir:'R',bg:BG.rosa,p:(t,w)=>({look:'d',pose:t>=w(6)?'arms':'stand',face:t>=w(6)?'smug':'smile'}),
+  it:[{i:4,x:760,y:660,pill:'renovação',size:52,fill:K.WHITE},{i:6,x:760,y:950,raw:(t,t0)=>G('rotate(4)',CADERNO(t,t0))},GATO(8,'shock',920,1640,.5)],shake:[8]}),
+cor("Sagitário vai de roxo: fé no ano novo e mala pronta.",'sagitario','roxo',3,{dir:'L',bg:t=>ceu(t,{seed:5,top:'#3B4FB8',mid:'#5A4FB0',bot:'#D9826A'}),p:(t,w)=>({look:'b',pose:'wave',face:'laugh'}),
+  it:[{i:4,x:760,y:710,raw:TXO(0,0,'2027',130,K.GOLD,K.INK,14)},{i:9,x:740,y:1000,raw:G('scale(1.5)',IC.mala())},{i:10,x:900,y:850,raw:(t,t0)=>G(`translate(${((t-t0)*40).toFixed(0)} ${(-(t-t0)*24).toFixed(0)}) scale(.95)`,IC.plane())}]}),
+cor("Capricórnio vai de marrom dourado: meta batida antes do carnaval.",'capricornio','marrom dourado',3,{dir:'R',ns:52,nx:745,bg:BG.palco,p:(t,w)=>({look:'e',pose:'arms',face:'smug'}),
+  it:[{i:5,x:740,y:770,raw:ALVO()},{i:6,x:890,y:860,ok:44},{i:9,x:760,y:1050,raw:G('scale(1.05)',MASCARA())},GATO(9,'laugh',920,1640,.5)]}),
+cor("Aquário vai de azul: liberdade pra sumir quando quiser.",'aquario','azul',3,{dir:'L',bg:BG.rosa,p:(t,w)=>({look:'c',pose:'phone',face:t>=w(6)?'smug':'smile'}),
+  it:[{i:4,x:760,y:700,pill:'liberdade',size:54,fill:K.WHITE},{i:6,x:760,y:900,raw:t=>G(`translate(0 ${(Math.sin(t*3)*10).toFixed(1)}) scale(1.9)`,IC.ghost())},{i:8,x:760,y:1120,pill:'visto em 2026',size:44,fill:K.LILAC2,col:K.WHITE},GATO(6,'shock',920,1640,.5)]}),
+cor("E Peixes vai de lilás: intuição em dia e cabeça nas nuvens.",'peixes','lilás',4,{dir:'R',bg:BG.ceu,p:(t,w)=>({look:'a',pose:t>=w(9)?'stand':'chin',face:t>=w(9)?'smile':'think'}),
+  it:[{i:5,x:760,y:740,raw:G('scale(1.25)',IC.moonC())},{i:9,x:PX-5,y:600,raw:G('scale(1.05)',NUVEM())},{i:11,x:790,y:990,raw:G('scale(.95)',NUVEM(K.LILAC))},{i:11,d:.12,x:660,y:1120,raw:G('scale(.6)',NUVEM())}],
+  fx:(t,w)=>t>=w(5)?sparkle(620,720,1.3,t)+sparkle(930,680,1,t,2,K.PINK)+sparkle(920,860,.9,t,4,K.LILAC):''}),
+cena("Acertou a sua cor?",{dir:'Z',bg:BG.palco,
+  it:[...DOZE.map((id,k)=>({i:0,d:.04*k,x:[160,413,667,920][k%4],y:[510,760,1010][Math.floor(k/4)],sig:id,r:76,ls:28,fill:COR[id]})),{i:2,x:540,y:310,q:1,size:170,rot:8,bob:1}],
+  fx:(t,w)=>PG(t,.05,540,1560,mascote('gato',{t,face:'smirk',s:.8}))}),
+comenteCena("Comenta o seu signo e a cor que você usou."),
+final("Siga o Culpa do Meu Signo: tem signo novo todo dia.",{iCurta:0,iSiga:0})];
+start();
+</script></body></html>

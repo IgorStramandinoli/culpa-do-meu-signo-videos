@@ -1,0 +1,9 @@
+PAGE = '/home/claude/culpa-do-meu-signo-videos/maquina/paginas/c24_cor_signo.html'
+OUT = '/home/claude/final_cms/c24_cor_signo_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_c24_cor_signo.mp3'
+SPEED = 1.15
+MUSIC = 'bright'
+COVER_T = 2.7
+_T = ['Passou a virada com a cor errada? Hoje ainda dá tempo.', 'Essa é a cor do seu signo pra começar 2027.', 'Áries vai de vermelho: coragem ele já tem, falta só um plano.', 'Touro vai de verde: dinheiro entrando e geladeira cheia.', 'Gêmeos vai de amarelo: dez ideias novas, e talvez ele termine uma.', 'Câncer vai de prata: proteção pra quem já chorou nos fogos.', 'Leão vai de dourado: sucesso, brilho e foto de todos os ângulos.', 'Virgem vai de verde esmeralda: equilíbrio e roupa passada duas vezes.', 'Manda pra quem foi de branco de novo.', 'Libra vai de rosa: amor, depois de trocar de look cinco vezes.', 'Escorpião vai de vinho: renovação, mas sem perdoar ninguém.', 'Sagitário vai de roxo: fé no ano novo e mala pronta.', 'Capricórnio vai de marrom dourado: meta batida antes do carnaval.', 'Aquário vai de azul: liberdade pra sumir quando quiser.', 'E Peixes vai de lilás: intuição em dia e cabeça nas nuvens.', 'Acertou a sua cor?', 'Comenta o seu signo e a cor que você usou.', 'Siga o Culpa do Meu Signo: tem signo novo todo dia.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'c24_cor_signo'
